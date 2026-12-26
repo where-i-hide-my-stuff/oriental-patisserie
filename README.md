@@ -23,6 +23,12 @@ comes from `api/starter-menu/menu.json`. In Cloudflare: Workers & Pages, Create,
 `npm run build:static` (`npm run build` also works there), deploy command `npx wrangler deploy`. Every push to `main` updates it. It is hidden from
 Google (`noindex` in `web/vite.config.ts`).
 
+## Test version of the full website on Render (free)
+
+With database, staff page and contact form. In Render: New, Blueprint, choose this repository, then type an admin email
+and a password of 12+ characters. `render.yaml` does the rest. The site sleeps when nobody uses it, and Render deletes
+the free database after about a month. Two-factor login for admins is off there: turn it on for the real shop.
+
 ## Where things are
 
 | Change                                 | File                                             |

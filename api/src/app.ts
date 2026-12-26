@@ -23,7 +23,7 @@ import { ErrorFilter } from './common/error.filter';
 import { ItemsModule } from './items/items.module';
 import { OrdersModule } from './orders/orders.module';
 import { requestLog } from './common/request-log';
-import { wholeNumber } from './common/settings';
+import { trueOrFalse, wholeNumber } from './common/settings';
 import { UsersModule } from './users/users.module';
 
 const development = process.env.NODE_ENV === 'development';
@@ -71,6 +71,13 @@ export async function createApp() {
   app.setGlobalPrefix('api/v1');
   app.use(requestLog);
   app.use(helmet());
+  // For test websites: asks Google not to list them
+  if (trueOrFalse('HIDE_FROM_SEARCH', false)) {
+    app.use((_req: Request, res: Response, next: NextFunction) => {
+      res.setHeader('X-Robots-Tag', 'noindex');
+      next();
+    });
+  }
   // CSRF defense: changes must be JSON and, when a browser sends Origin, come from our site
   app.use((req: Request, res: Response, next: NextFunction) => {
     if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return next();
