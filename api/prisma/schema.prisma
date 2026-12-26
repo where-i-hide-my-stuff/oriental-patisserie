@@ -12,11 +12,23 @@ enum Role {
   CUSTOMER
 }
 
+enum ItemCategory {
+  CAKE
+  CROISSANT
+  PETIT_FOUR
+  OTHER
+}
+
 model Item {
   orderLines OrderLine[]
   image      ItemImage?
   id         Int      @id @default(autoincrement())
   name       String
+  nameAr        String?
+  description   String?
+  descriptionAr String?
+  category   ItemCategory @default(CAKE)
+  // 0 means the price is given on request, as for custom cakes
   priceCents BigInt
   version    Int      @default(0)
   createdAt  DateTime @default(now())

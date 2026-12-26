@@ -1,2 +1,31 @@
-// Change the business name and currency here. Colors are in styles.css
-export const brand = { name: 'Business Template', currency: 'USD' };
+// Everything about the shop, in one place. Colors are in styles.css, page texts in texts.ts.
+// null means the shop has not confirmed it yet: the website then shows a marked placeholder.
+type Both = { en: string; ar: string };
+
+export const brand = {
+  name: 'Oriental Pâtisserie',
+  currency: 'USD', // Also set CURRENCY in the server settings
+  since: 1992,
+  instagram: 'https://www.instagram.com/oriental.patisserie/',
+  // Accounts and ordering on the website itself. Off: customers order on WhatsApp
+  onlineOrders: false,
+
+  // Digits only, with the country code: '9613123456'
+  whatsapp: null as string | null,
+  // As people should read it: '+961 3 123 456'
+  phone: null as string | null,
+  address: null as Both | null,
+  hours: null as Both | null,
+  delivery: null as Both | null,
+  // How many days before the shop needs an order
+  daysAhead: null as number | null,
+};
+
+export const isDraft = [
+  brand.whatsapp,
+  brand.phone,
+  brand.address,
+  brand.hours,
+  brand.delivery,
+  brand.daysAhead,
+].includes(null);

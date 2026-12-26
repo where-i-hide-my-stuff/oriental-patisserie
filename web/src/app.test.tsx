@@ -7,7 +7,17 @@ import { Orders } from './Orders';
 import { Users } from './Users';
 
 const json = (body: object, status = 200) => new Response(JSON.stringify(body), { status });
-const item = (id: number, name: string) => ({ id, name, priceCents: 100, version: 0 });
+const item = (id: number, name: string) => ({
+  id,
+  name,
+  nameAr: null,
+  description: null,
+  descriptionAr: null,
+  category: 'CAKE',
+  priceCents: 100,
+  version: 0,
+  imageVersion: null,
+});
 
 // Two pages of items, one item on each
 const twoPages = async (url: string) => {
@@ -23,7 +33,7 @@ afterEach(() => {
 
 test('the item list can reach the next page', async () => {
   vi.stubGlobal('fetch', twoPages);
-  render(<Items canEdit={false} />);
+  render(<Items />);
   await screen.findByText(/First/);
   fireEvent.click(screen.getByRole('button', { name: 'Next' }));
   expect(await screen.findByText(/Second/)).toBeTruthy();
@@ -55,7 +65,7 @@ test('a slow answer for an earlier page does not replace the current page', asyn
     if (page === 2) await new Promise<void>((resolve) => (releaseSecond = resolve));
     return json({ items: [item(page, `Item of page ${page}`)], hasMore: page < 3 });
   });
-  render(<Items canEdit={false} />);
+  render(<Items />);
   await screen.findByText(/page 1/);
   fireEvent.click(screen.getByRole('button', { name: 'Next' }));
   fireEvent.click(screen.getByRole('button', { name: 'Next' }));
@@ -67,11 +77,11 @@ test('a slow answer for an earlier page does not replace the current page', asyn
 
 test('edit moves to the form, and cancel leaves it', async () => {
   serve({ 'GET items?page=1': { items: [item(1, 'Lamp')], hasMore: false } });
-  render(<Items canEdit />);
+  render(<Items />);
   const edit = await screen.findByRole('button', { name: 'Edit Lamp' });
   expect(screen.getByText(/\$1\.00/)).toBeTruthy();
   fireEvent.click(edit);
-  const name = screen.getByRole<HTMLInputElement>('textbox', { name: 'Name' });
+  const name = screen.getByRole<HTMLInputElement>('textbox', { name: 'Name in English' });
   expect(name.value).toBe('Lamp');
   expect(document.activeElement).toBe(name);
   fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
@@ -139,27 +149,29 @@ test('two-factor login can be turned off', async () => {
 });
 
 // Last: it starts the whole app, which stays on the page
-test('visitors see the items, and a failed sign out keeps you signed in and says so', async () => {
+test('staff sign in at /staff, and a failed sign out keeps you signed in and says so', async () => {
   let signedIn = false;
   vi.stubGlobal('fetch', async (url: string) => {
     if (url.endsWith('auth/login')) signedIn = true;
     if (!signedIn && url.endsWith('auth/me')) return json({ message: 'Unauthorized' }, 401);
-    if (!signedIn && url.includes('items')) return json({ items: [item(1, 'Lamp')], hasMore: false });
     if (url.endsWith('auth/logout')) throw new TypeError('offline');
-    if (url.endsWith('auth/me')) return json({ email: 'a@example.com', role: 'CUSTOMER' });
+    if (url.endsWith('auth/me')) return json({ email: 'a@example.com', role: 'STAFF' });
+    if (url.includes('items')) return json({ items: [item(1, 'Lamp')], hasMore: false });
     return json({ items: [], hasMore: false });
   });
+  history.replaceState(null, '', '/staff');
   document.body.innerHTML = '<div id="root"></div>';
   await import('./main');
-  expect(await screen.findByText(/Lamp/)).toBeTruthy();
-  expect(screen.queryByRole('button', { name: 'Edit Lamp' })).toBeNull();
+  await screen.findByRole('heading', { name: 'Staff sign-in' });
+  expect(screen.queryByText(/Lamp/)).toBeNull();
   for (const [label, value] of [
     ['Email', 'a@example.com'],
     ['Password (8+ characters)', 'password12345'],
   ])
     fireEvent.change(screen.getByLabelText(label), { target: { value } });
   fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
-  fireEvent.click(await screen.findByRole('button', { name: 'Sign out on all devices' }));
+  expect(await screen.findByRole('button', { name: 'Edit Lamp' })).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Sign out on all devices' }));
   expect((await screen.findByRole('alert')).textContent).toMatch(/still signed in/);
   expect(screen.getByRole('button', { name: 'Sign out on all devices' })).toBeTruthy();
 });

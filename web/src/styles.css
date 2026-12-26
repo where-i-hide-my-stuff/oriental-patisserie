@@ -1,65 +1,66 @@
-/* Design system: change these values for each business */
+/* Colors, fonts and spacing for the whole website. The gold comes from the shop's logo */
+@font-face {
+  font-family: Marhey;
+  src: url('./fonts/marhey-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Marhey;
+  src: url('./fonts/marhey-arabic-wght-normal.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Readex Pro';
+  src: url('./fonts/readex-pro-latin-wght-normal.woff2') format('woff2');
+  font-weight: 160 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Readex Pro';
+  src: url('./fonts/readex-pro-arabic-wght-normal.woff2') format('woff2');
+  font-weight: 160 700;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+
 :root {
   color-scheme: light dark;
-  --font: system-ui, sans-serif;
-  --brand: light-dark(#1d4ed8, #93c5fd);
-  --on-brand: light-dark(#fff, #0b1220);
-  --surface: light-dark(#f3f4f6, #1f2937);
-  --radius: 0.5rem;
+  --display: Marhey, 'Trebuchet MS', sans-serif;
+  --font: 'Readex Pro', system-ui, sans-serif;
+
+  --gold: #936901;
+  --on-gold: #fff;
+  --page: light-dark(#fff, #1d120d);
+  --text: light-dark(#2e1a12, #f8ece3);
+  --quiet: light-dark(#6a5246, #cdb7a9);
+  --line: light-dark(#d9c9be, #56423a);
+  --field: light-dark(#fff, #2a1c16);
+  --brand: light-dark(#7d5900, #e9bf55);
+  --on-brand: light-dark(#fff, #2e1a12);
+  --surface: light-dark(#f7f0ea, #2a1c16);
+  --error: light-dark(#a51d32, #ffa3ae);
+
+  --raspberry: #cf3a5e;
+  --butter: #f5cf62;
+  --pistachio: #a9c27a;
+  --sky: #86bfdd;
+  --cocoa: #5b3525;
+  --ink: #2e1a12;
+
+  --radius: 0.75rem;
   --space: 1rem;
+  background: var(--page);
+  color: var(--text);
   font-family: var(--font);
-  line-height: 1.5;
+  line-height: 1.6;
 }
-main {
-  max-width: 40rem;
-  margin: 2rem auto;
-  padding: var(--space);
-  overflow-wrap: anywhere;
-}
-section {
-  margin-block: 2rem;
-}
-form {
-  display: grid;
-  /* Long option names must not stretch the form past the screen */
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.75rem;
-}
-input,
-select,
-button {
-  min-height: 2.75rem;
-  padding: 0.5rem 0.75rem;
-  border-radius: var(--radius);
-  font: inherit;
-}
-input,
-select {
-  min-width: 0;
-}
-li button {
-  margin-inline-end: 0.5rem;
-}
-button {
-  border: 0;
-  background: var(--brand);
-  color: var(--on-brand);
-  cursor: pointer;
-}
-li {
-  padding: 0.5rem;
-  margin-bottom: 0.5rem;
-  background: var(--surface);
-  border-radius: var(--radius);
-}
-ul {
-  padding: 0;
-  list-style: none;
-}
-a {
-  color: var(--brand);
+body {
+  margin: 0;
 }
 :focus-visible {
-  outline: 3px solid var(--brand);
-  outline-offset: 2px;
+  outline: 3px solid var(--focus, var(--brand));
+  outline-offset: 3px;
 }
