@@ -6,6 +6,7 @@
     "build": "prisma generate && tsc",
     "test": "node scripts/test.js",
     "db:setup": "prisma generate && prisma migrate deploy && tsc && node --env-file=../.env dist/seed.js",
+    "menu:starter": "node --env-file-if-exists=../.env dist/starter-menu.js",
     "db:deploy": "prisma migrate deploy"
   },
   "dependencies": {

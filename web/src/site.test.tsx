@@ -63,25 +63,16 @@ test('long names go on two lines', () => {
   expect(nameLines('Konstantinopel')).toEqual(['Konstantinopel']);
 });
 
-test('the home page says what the shop makes, and shows photos from the menu', async () => {
+test('the home page says what the shop makes and leads to the menu', async () => {
   vi.stubGlobal('fetch', async () =>
-    json({
-      items: [menuItem(1, 'Plain cake', 'CAKE'), menuItem(2, 'Rose cake', 'CAKE', { imageVersion: 7 })],
-      hasMore: false,
-    }),
+    json({ items: [menuItem(1, 'Croissant', 'CROISSANT'), menuItem(2, 'Rose cake', 'CAKE')], hasMore: false }),
   );
   open('/');
   expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/^Cakes, croissants and petit.four in.Tyre$/);
-  const photo = await screen.findByRole('img', { name: 'Rose cake' });
-  expect(photo.getAttribute('src')).toBe('/api/v1/items/2/image?v=7');
   fireEvent.click(screen.getByRole('link', { name: 'Croissants' }));
-  expect(location.search).toBe('?group=CROISSANT');
-});
-
-test('the home page still works when the menu does not load', async () => {
-  vi.stubGlobal('fetch', async () => json({ message: 'Down' }, 500));
-  open('/');
-  expect(await screen.findByRole('img', { name: /Drawing of a cake/ })).toBeTruthy();
+  expect(await screen.findByRole('heading', { name: 'Croissant' })).toBeTruthy();
+  expect(screen.queryByText('Rose cake')).toBeNull();
+  expect(screen.getByText(/^Sample menu/)).toBeTruthy();
 });
 
 test('the writing is on the cake and the order goes to WhatsApp', () => {

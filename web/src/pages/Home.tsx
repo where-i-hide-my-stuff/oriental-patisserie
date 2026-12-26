@@ -1,22 +1,21 @@
-import { Arrow, CakeBox, OpenBox } from '../art';
-import { Item, picture } from '../item';
+import { Arrow } from '../art';
 import { useLanguage } from '../language';
+import { Logo } from '../Logo';
+import cake from '../photos/chocolate-cake.webp';
+import cortina from '../photos/cortina.webp';
+import croissants from '../photos/croissants.webp';
+import kitchen from '../photos/kitchen.webp';
 import { Link } from '../router';
-import { useMenu } from '../useMenu';
 
-const groups = ['CAKE', 'CROISSANT', 'PETIT_FOUR'] as const;
+// null: no photo yet, so the logo is shown
+const groups = [
+  ['CAKE', cortina],
+  ['CROISSANT', croissants],
+  ['PETIT_FOUR', null],
+] as const;
 
 export function Home() {
-  const { language, t } = useLanguage();
-  const { items, failed } = useMenu();
-  const loading = !items && !failed;
-  const photos = items?.filter((item) => item.imageVersion) ?? [];
-  // The first cake with a photo is the big picture; the next one stands for the group
-  const cakes = photos.filter((item) => item.category === 'CAKE');
-  const photoOf = (group: Item['category']) =>
-    group === 'CAKE' ? (cakes[1] ?? cakes[0]) : photos.find((item) => item.category === group);
-  const nameOf = (item: Item) => (language === 'ar' && item.nameAr) || item.name;
-
+  const { t } = useLanguage();
   return (
     <>
       <section className="wrap hero">
@@ -32,39 +31,43 @@ export function Home() {
             </Link>
           </div>
         </div>
-        <div className="hero-picture">
-          {loading ? null : cakes[0] ? (
-            <img src={picture(cakes[0])} alt={nameOf(cakes[0])} width="900" height="900" />
-          ) : (
-            <CakeBox name={t.home.onCake} label={t.home.drawing} />
-          )}
-        </div>
+        <img
+          className="hero-picture"
+          src={cake}
+          alt={t.home.cakePhoto}
+          width="1200"
+          height="1496"
+          fetchPriority="high"
+        />
       </section>
 
       <section className="wrap make" aria-labelledby="make">
         <h2 id="make">{t.home.makeHeading}</h2>
         <ul className="kinds">
-          {groups.map((group) => {
-            const photo = photoOf(group);
-            return (
-              <li key={group}>
-                <Link to={`/menu?group=${group}`} className="kind">
-                  <span className="kind-picture">
-                    {loading ? null : photo ? (
-                      <img src={picture(photo)} alt="" width="600" height="600" />
-                    ) : (
-                      <OpenBox group={group} />
-                    )}
-                  </span>
-                  <span className="kind-name">
-                    {t.menu.groups[group]}
-                    <Arrow />
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
+          {groups.map(([group, photo]) => (
+            <li key={group}>
+              <Link to={`/menu?group=${group}`} className="kind">
+                <span className="kind-picture" aria-hidden="true">
+                  {photo ? <img src={photo} alt="" width="900" height="900" loading="lazy" /> : <Logo />}
+                </span>
+                <span className="kind-name">
+                  {t.menu.groups[group]}
+                  <Arrow />
+                </span>
+              </Link>
+            </li>
+          ))}
         </ul>
+      </section>
+
+      <section className="kitchen" aria-labelledby="kitchen">
+        <div className="wrap">
+          <img src={kitchen} alt={t.home.kitchenPhoto} width="1300" height="1300" loading="lazy" />
+          <div>
+            <h2 id="kitchen">{t.home.kitchenHeading}</h2>
+            <p>{t.home.kitchenText}</p>
+          </div>
+        </div>
       </section>
 
       <section className="how" aria-labelledby="how">

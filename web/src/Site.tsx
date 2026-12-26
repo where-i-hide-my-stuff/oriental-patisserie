@@ -1,6 +1,7 @@
 import { ReactNode, useEffect, useRef } from 'react';
 import { brand, isDraft } from './brand';
 import { useLanguage } from './language';
+import { Logo } from './Logo';
 import { About } from './pages/About';
 import { Home } from './pages/Home';
 import { Menu } from './pages/Menu';
@@ -52,7 +53,8 @@ export function Site() {
       {isDraft && <p className="draft">{t.draft}</p>}
       <header className="top">
         <Link to="/" className="brand">
-          <span className="wordmark">{brand.name}</span> <span className="tagline">{t.tagline}</span>
+          <Logo />
+          <span className="tagline">{t.tagline}</span>
         </Link>
         <nav aria-label={t.nav.label}>
           {links.map(([to, name]) => (

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { brand } from '../brand';
 import { Category, categories, Item, picture } from '../item';
 import { useLanguage } from '../language';
 import { money } from '../money';
@@ -42,6 +43,7 @@ export function Menu({ query }: { query: URLSearchParams }) {
         </div>
       ) : (
         <>
+          {!brand.menuConfirmed && <p className="todo-note">{t.menu.sample}</p>}
           {used.length > 1 && (
             <fieldset className="choices tabs">
               <legend className="hidden">{t.menu.filter}</legend>
@@ -81,8 +83,8 @@ function MenuItem({ item, language }: { item: Item; language: 'en' | 'ar' }) {
       <div className="item-text">
         <h3 dir="auto">{name}</h3>
         {description && <p dir="auto">{description}</p>}
-        <p className="price" dir="auto">
-          {item.priceCents ? money(item.priceCents) : t.menu.askPrice}
+        <p className="price">
+          <bdi>{item.priceCents ? money(item.priceCents) : t.menu.askPrice}</bdi>
         </p>
       </div>
       {item.category === 'CAKE' ? (

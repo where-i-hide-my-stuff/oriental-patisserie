@@ -10,8 +10,9 @@ While something is missing, the website shows a yellow "Draft" bar and marks the
 
 - [ ] Fill in `web/src/brand.ts`: WhatsApp number, phone, address, hours, delivery, days ahead. `null` means not confirmed
 - [ ] The shop confirms: currency, Arabic texts and Arabic name, the gold color and the cake colors
-- [ ] The logo file (the header shows the name in a normal font until then) and original photos, with permission
-- [ ] The real menu, added at `/staff`
+- [ ] The original logo file (`web/src/Logo.tsx` is redrawn from a small picture) and a petit four photo
+- [ ] The shop agrees to every photo, and so does the person in the kitchen photo
+- [ ] The real menu at `/staff`: names, prices and above all ingredients. Then `menuConfirmed: true` in `brand.ts`
 - [ ] Permission from parents before showing children or their names
 - [ ] In `web/index.html`, write the full address in `og:image` once the domain is known
 
@@ -24,12 +25,14 @@ While something is missing, the website shows a yellow "Draft" bar and marks the
 | Colors and fonts                       | `web/src/styles.css`                             |
 | Look of the public pages               | `web/src/site.css`                               |
 | Pages                                  | `web/src/pages/`                                 |
-| Drawings, shown until there are photos | `web/src/art.tsx`                                |
+| Drawing on the order page | `web/src/art.tsx`                                |
 | The WhatsApp message                   | `web/src/whatsapp.ts`                            |
 | Staff pages                            | `web/src/Staff.tsx`, `Items.tsx`, `Messages.tsx` |
 
-**Photos:** the home page takes them from the menu. The first cake with a picture is the big one, and the first
-croissant and petit four with a picture stand for their groups. No picture yet means a drawing.
+**Photos:** the home page uses the files in `web/src/photos/`. The menu uses the pictures added at `/staff`.
+
+**Starter menu:** `npm run menu:starter -w api` (after `npm run build`) fills an empty menu with samples made from
+the shop's photos. The prices are examples. Check everything at `/staff`, then set `menuConfirmed` in `brand.ts`.
 
 A price of 0 is shown as "Price on request". To give someone staff access, they create an account at
 `/staff`, then an admin changes their role there. `onlineOrders` in `brand.ts` turns the template's own

@@ -107,11 +107,11 @@
     padding-block-end: 0.75rem;
     text-decoration: none;
   }
-  .wordmark {
-    font-family: var(--display);
-    font-size: 1.75rem;
-    font-weight: 700;
-    line-height: 1.2;
+  .logo {
+    display: block;
+    width: 9.5rem;
+    height: auto;
+    fill: currentColor;
   }
   .tagline {
     font-size: 0.95rem;
@@ -263,17 +263,12 @@
     margin-block-start: 0.5rem;
   }
   .hero-picture {
-    width: 100%;
-    max-width: 31rem;
-    aspect-ratio: 600 / 734;
-    justify-self: center;
-  }
-  .hero-picture > * {
     display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
+    max-width: 34rem;
+    justify-self: center;
     border-radius: 0.6rem;
-    object-fit: cover;
   }
 
   /* The drawn box */
@@ -297,8 +292,7 @@
     --cake: #5b3525;
     --on-cake: #fff;
   }
-  .cake-box,
-  .open-box {
+  .cake-box {
     display: block;
     width: 100%;
     height: auto;
@@ -315,19 +309,11 @@
   .paper {
     fill: #fff;
   }
-  .print,
-  .box-name {
-    direction: ltr;
-    font-family: var(--display);
-    font-weight: 600;
-  }
   .print {
     fill: #dcc58a;
-    font-size: 25px;
   }
   .box-name {
     fill: #fff;
-    font-size: 58px;
   }
   .shade {
     fill: var(--ink);
@@ -357,29 +343,6 @@
     font-family: var(--display);
     font-weight: 700;
   }
-  .crust-dark {
-    fill: #9c5a1d;
-  }
-  .crust {
-    fill: #cf8a3b;
-  }
-  .crust-light {
-    fill: #e9b466;
-  }
-  .berry {
-    fill: #46356e;
-  }
-  .berry.red {
-    fill: #c42f55;
-  }
-  .stripe,
-  .ring {
-    fill: none;
-    stroke: #fffaf0;
-    stroke-width: 7;
-    stroke-linecap: round;
-  }
-
   /* What we make */
   .make {
     display: grid;
@@ -407,11 +370,18 @@
     border-radius: 0.6rem;
     background: var(--gold);
   }
-  .kind-picture > * {
+  .kind-picture img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  .kind-picture .logo {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    padding: 18%;
+    color: var(--on-gold);
   }
   .kind-name {
     display: flex;
@@ -424,6 +394,32 @@
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.35rem;
+  }
+
+  /* The kitchen: the photo runs into the dark band */
+  .kitchen {
+    background: #070505;
+    color: #fff;
+  }
+  .kitchen .wrap {
+    display: grid;
+    gap: 0 4rem;
+    align-items: center;
+  }
+  .kitchen .wrap > div {
+    display: grid;
+    gap: 1rem;
+    padding-block: 2rem 3rem;
+  }
+  .kitchen p {
+    font-size: 1.25rem;
+  }
+  /* From the edge of the screen */
+  .kitchen img {
+    display: block;
+    width: calc(100% + 2 * var(--side));
+    height: auto;
+    margin-inline: calc(-1 * var(--side));
   }
 
   /* How to order */
@@ -586,8 +582,8 @@
     border-block-start: 1px solid var(--line);
   }
   .menu img {
-    width: 7rem;
-    height: 7rem;
+    width: 8rem;
+    height: 8rem;
     border-radius: 0.6rem;
     object-fit: cover;
   }
@@ -686,8 +682,8 @@
   .site .brand {
     flex: 1 1 0;
   }
-  .site .wordmark {
-    font-size: 1.5rem;
+  .site .top .logo {
+    width: 8.5rem;
   }
   .site .actions .button {
     padding-inline: 1.2rem;
@@ -726,6 +722,16 @@
   .site {
     .hero {
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    }
+    .kitchen img {
+      width: calc(100% + var(--side));
+      height: 40rem;
+      margin-inline: calc(-1 * var(--side)) 0;
+      object-fit: cover;
+      object-position: 50% 8%;
+    }
+    .kitchen .wrap {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     }
     .hero-picture {
       justify-self: end;
