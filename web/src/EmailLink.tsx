@@ -26,7 +26,7 @@ export function EmailLink({ type, token, onDone }: Props) {
   }
 
   return (
-    <main>
+    <main className="staff">
       <h1>{page.title}</h1>
       <form onSubmit={submit}>
         <input

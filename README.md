@@ -1,8 +1,38 @@
-# Business Template
+# Oriental Pâtisserie
 
-A base for business web apps (shops, restaurants, repair shops, small services).
-The goal: the backend is ready to reuse, and each new project mainly needs its own
-frontend and business features.
+Website of a pastry shop in Tyre, Lebanon, in Arabic and English. Visitors see the menu, design a cake
+and send the order on WhatsApp. Staff sign in at `/staff` to change the menu, prices and pictures, and to
+read messages. Built on the Business Template, so accounts, security and deployment work the same way.
+
+## Before it goes live
+
+While something is missing, the website shows a yellow "Draft" bar and marks the missing details.
+
+- [ ] Fill in `web/src/brand.ts`: WhatsApp number, phone, address, hours, delivery, days ahead. `null` means not confirmed
+- [ ] The shop confirms: currency, Arabic texts and Arabic name, the gold color, the occasions and the cake colors
+- [ ] The logo file (the header shows the name in a normal font until then) and original photos, with permission
+- [ ] The real menu, added at `/staff`
+- [ ] Permission from parents before showing children or their names
+- [ ] In `web/index.html`, write the full address in `og:image` once the domain is known
+
+## Where things are
+
+| Change | File |
+|---|---|
+| Facts about the shop | `web/src/brand.ts` |
+| Every text, English and Arabic | `web/src/texts.ts` |
+| Colors and fonts | `web/src/styles.css` |
+| Look of the public pages | `web/src/site.css` |
+| Pages | `web/src/pages/` |
+| Drawings | `web/src/art.tsx` |
+| The WhatsApp message | `web/src/whatsapp.ts` |
+| Staff pages | `web/src/Staff.tsx`, `Items.tsx`, `Messages.tsx` |
+
+A price of 0 is shown as "Price on request". To give someone staff access, they create an account at
+`/staff`, then an admin changes their role there. `onlineOrders` in `brand.ts` turns the template's own
+order form back on for people who are signed in.
+
+The fonts Marhey and Readex Pro are free to use on websites (SIL Open Font License, next to the font files).
 
 **Stack:** React, TypeScript and Vite · NestJS REST API · PostgreSQL 17 and Prisma ·
 npm workspaces, Docker Compose, Node test runner
@@ -70,14 +100,7 @@ weekly dependency update requests.
 
 ## Still to do
 
-**Now**
-- [ ] Check that CI is green in the Actions tab
-- [ ] Review the Dependabot updates (`actions/checkout` and `actions/setup-node`) and merge them if CI passes
-- [ ] Click through every screen: register, verify email, reset password, two-factor login, users, items, orders
-- [ ] Send a real email with your SMTP service
-- [ ] Delete the old `fixes-from-list` branch if nothing else needs it
-
-**Before the first live project (needs a host)**
+**Hosting**
 - [ ] Hosting, domain and HTTPS redirect
 - [ ] Automatic backups stored elsewhere, and a restore test on the host
 - [ ] Error monitoring, uptime alerts and cost alerts
@@ -92,7 +115,7 @@ weekly dependency update requests.
 Copy the items example:
 
 1. Add a model to `schema.prisma` and a migration. Migrations run in alphabetical order, and `10_` comes before
-   `1_`: name the next ones `a01_...`, `a02_...`.
+   `1_`: name the next ones `a02_...`, `a03_...`.
 2. Copy the `api/src/items/` folder: module, controller (routes and roles),
    service (database code) and DTO (input rules).
 3. Add the new module to `app.ts`.

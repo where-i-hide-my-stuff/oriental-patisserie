@@ -709,3 +709,23 @@ test('visitors see items and pictures without signing in, and nothing more', asy
   assert.equal((await call('orders')).status, 401);
   assert.equal((await call('orders/payment-info')).status, 401);
 });
+
+test('menu texts: Arabic, description and group are saved, kept and checked', async () => {
+  const staff = await makeUser('menu', 'STAFF');
+  const send = (path, method, body) => call(path, { method, cookie: staff.cookie, body });
+  const texts = { nameAr: 'كرواسون', description: 'Butter', descriptionAr: 'زبدة', category: 'CROISSANT' };
+  const item = await (await send('items', 'POST', { name: 'Croissant', priceCents: 0, ...texts })).json();
+  const read = async () => (await call(`items/${item.id}`)).json();
+  assert.deepEqual(Object.fromEntries(Object.keys(texts).map((key) => [key, item[key]])), texts);
+
+  // An edit that leaves the texts out keeps them, and empty text clears one
+  await send(`items/${item.id}`, 'PATCH', { name: 'Croissant', priceCents: 1, version: 0 });
+  assert.equal((await read()).nameAr, 'كرواسون');
+  await send(`items/${item.id}`, 'PATCH', { name: 'Croissant', priceCents: 1, version: 1, description: '' });
+  assert.equal((await read()).description, '');
+  assert.equal((await read()).category, 'CROISSANT');
+
+  for (const wrong of [{ category: 'CAR' }, { category: null }, { description: 'x'.repeat(501) }])
+    assert.equal((await send('items', 'POST', { name: 'X', priceCents: 1, ...wrong })).status, 400);
+  assert.equal((await (await send('items', 'POST', { name: 'Plain', priceCents: 1 })).json()).category, 'CAKE');
+});
