@@ -36,6 +36,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
 });
 
 test('the message holds only what was filled in, in the right language', () => {
@@ -171,4 +172,17 @@ test('unconfirmed facts are marked, and a wrong address has a way home', () => {
   cleanup();
   open('/constructor');
   expect(screen.getByRole('link', { name: 'Go to the home page' })).toBeTruthy();
+});
+
+test('the static version shows the menu without a server, and no form or staff link', async () => {
+  vi.stubEnv('MODE', 'static');
+  const fetched = vi.fn();
+  vi.stubGlobal('fetch', fetched);
+  open('/menu');
+  expect(await screen.findByRole('heading', { name: 'Cortina' })).toBeTruthy();
+  expect(document.querySelectorAll('.menu img').length).toBe(6);
+  expect(screen.queryByRole('link', { name: 'Staff sign-in' })).toBeNull();
+  fireEvent.click(screen.getByRole('link', { name: 'Contact' }));
+  expect(screen.queryByLabelText('Your message')).toBeNull();
+  expect(fetched).not.toHaveBeenCalled();
 });

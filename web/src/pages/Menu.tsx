@@ -78,13 +78,14 @@ export function Menu({ query }: { query: URLSearchParams }) {
 }
 
 function MenuItem({ item, language }: { item: Item; language: 'en' | 'ar' }) {
+  const photo = picture(item);
   const { t } = useLanguage();
   const name = (language === 'ar' && item.nameAr) || item.name;
   const description = (language === 'ar' && item.descriptionAr) || item.description;
   return (
     <li>
       <div className="item-picture">
-        {item.imageVersion ? <img src={picture(item)} alt="" width="800" height="800" loading="lazy" /> : <Logo />}
+        {photo ? <img src={photo} alt="" width="800" height="800" loading="lazy" /> : <Logo />}
       </div>
       <div className="item-text">
         <h3 dir="auto">{name}</h3>

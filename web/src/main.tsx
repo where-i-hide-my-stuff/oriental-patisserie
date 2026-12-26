@@ -10,7 +10,9 @@ import './staff.css';
 const Staff = lazy(() => import('./Staff').then(({ Staff }) => ({ default: Staff })));
 
 // Links in emails open the home page with #verify=..., #reset=... or #email=...
-const forStaff = /^\/staff\/?$/.test(location.pathname) || /^#(verify|reset|email)=/.test(location.hash);
+const forStaff =
+  import.meta.env.MODE !== 'static' &&
+  (/^\/staff\/?$/.test(location.pathname) || /^#(verify|reset|email)=/.test(location.hash));
 
 createRoot(document.getElementById('root')!).render(
   <CrashScreen>

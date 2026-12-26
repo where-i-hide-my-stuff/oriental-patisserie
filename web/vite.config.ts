@@ -1,7 +1,22 @@
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, Plugin } from 'vite';
 
-export default defineConfig({
-  plugins: [react()],
+// Headers for the static version on Cloudflare. The full website gets its own from the server.
+// noindex keeps the test website out of Google: remove that line when the shop opens it to customers
+const headers = `/*
+  X-Robots-Tag: noindex
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+`;
+const cloudflare: Plugin = {
+  name: 'cloudflare-headers',
+  generateBundle() {
+    this.emitFile({ type: 'asset', fileName: '_headers', source: headers });
+  },
+};
+
+export default defineConfig(({ mode }) => ({
+  plugins: [react(), mode === 'static' && cloudflare],
   server: { proxy: { '/api': 'http://localhost:3000' } },
-});
+}));

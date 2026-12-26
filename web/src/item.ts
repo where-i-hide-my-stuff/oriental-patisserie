@@ -13,6 +13,9 @@ export type Item = {
   version: number;
   // Changes with the picture; null when there is none
   imageVersion: number | null;
+  // Address of the picture in the static version
+  photo?: string;
 };
 
-export const picture = (item: Item) => `/api/v1/items/${item.id}/image?v=${item.imageVersion}`;
+export const picture = (item: Item) =>
+  item.photo ?? (item.imageVersion ? `/api/v1/items/${item.id}/image?v=${item.imageVersion}` : null);

@@ -96,7 +96,7 @@ export function Site() {
         )}
         <div className="wrap last">
           <span>{brand.name}</span>
-          <a href="/staff">{t.footer.staff}</a>
+          {import.meta.env.MODE !== 'static' && <a href="/staff">{t.footer.staff}</a>}
         </div>
       </footer>
     </div>

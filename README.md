@@ -16,6 +16,13 @@ While something is missing, the website shows a yellow "Draft" bar and marks the
 - [ ] Permission from parents before showing children or their names
 - [ ] In `web/index.html`, write the full address in `og:image` once the domain is known
 
+## Test version on Cloudflare (free)
+
+`npm run build:static` makes a version without server and database: no staff page and no contact form, and the menu
+comes from `api/starter-menu/menu.json`. In Cloudflare: Workers & Pages, Create, import this repository, build command
+`npm run build:static`, deploy command `npx wrangler deploy`. Every push to `main` updates it. It is hidden from
+Google (`noindex` in `web/vite.config.ts`).
+
 ## Where things are
 
 | Change                                 | File                                             |

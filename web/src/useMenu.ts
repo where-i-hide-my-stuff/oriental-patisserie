@@ -3,6 +3,8 @@ import { api } from './api';
 import { Item } from './item';
 
 async function wholeMenu() {
+  // Loaded only in the static build, so the full website does not carry a second menu
+  if (import.meta.env.MODE === 'static') return (await import('./static')).staticMenu();
   const all: Item[] = [];
   for (let page = 1, more = true; more; page++) {
     const data = await api<{ items: Item[]; hasMore: boolean }>(`items?page=${page}&limit=100`);
