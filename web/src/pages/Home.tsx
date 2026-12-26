@@ -1,11 +1,12 @@
-import { Arrow } from '../art';
+import { useState } from 'react';
+import { Arrow, CakeBox } from '../art';
 import { useLanguage } from '../language';
 import { Logo } from '../Logo';
 import cake from '../photos/chocolate-cake.webp';
 import cortina from '../photos/cortina.webp';
 import croissants from '../photos/croissants.webp';
 import kitchen from '../photos/kitchen.webp';
-import { Link } from '../router';
+import { go, Link } from '../router';
 
 // null: no photo yet, so the logo is shown
 const groups = [
@@ -16,14 +17,15 @@ const groups = [
 
 export function Home() {
   const { t } = useLanguage();
+  const [name, setName] = useState('');
   return (
     <>
       <section className="wrap hero">
-        <div className="hero-text">
+        <div className="hero-band">
           <h1>{t.home.heading}</h1>
           <p>{t.home.intro}</p>
           <div className="actions">
-            <Link to="/order" className="button">
+            <Link to="/order" className="button light">
               {t.nav.order}
             </Link>
             <Link to="/menu" className="button outline">
@@ -39,6 +41,11 @@ export function Home() {
           height="1496"
           fetchPriority="high"
         />
+        <ul className="points">
+          {t.home.points.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
       </section>
 
       <section className="wrap make" aria-labelledby="make">
@@ -55,9 +62,42 @@ export function Home() {
                   <Arrow />
                 </span>
               </Link>
+              <p>{t.home.captions[group]}</p>
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="how" aria-labelledby="how">
+        <div className="wrap">
+          <CakeBox name={name || t.home.onCake} label={`${t.order.name}: ${name || t.home.onCake}`} />
+          <div className="how-text">
+            <h2 id="how">{t.home.howHeading}</h2>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                go(`/order?name=${encodeURIComponent(name)}`);
+              }}
+            >
+              <div className="field">
+                <label htmlFor="try">{t.home.tryLabel}</label>
+                <input
+                  id="try"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  maxLength={40}
+                  autoComplete="off"
+                />
+              </div>
+              <button className="button">{t.menu.orderCake}</button>
+            </form>
+            <ol>
+              {t.home.steps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </div>
+        </div>
       </section>
 
       <section className="kitchen" aria-labelledby="kitchen">
@@ -67,20 +107,6 @@ export function Home() {
             <h2 id="kitchen">{t.home.kitchenHeading}</h2>
             <p>{t.home.kitchenText}</p>
           </div>
-        </div>
-      </section>
-
-      <section className="how" aria-labelledby="how">
-        <div className="wrap">
-          <h2 id="how">{t.home.howHeading}</h2>
-          <ol>
-            {t.home.steps.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
-          <Link to="/order" className="button">
-            {t.nav.order}
-          </Link>
         </div>
       </section>
     </>

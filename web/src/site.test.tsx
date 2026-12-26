@@ -75,6 +75,14 @@ test('the home page says what the shop makes and leads to the menu', async () =>
   expect(screen.getByText(/^Sample menu/)).toBeTruthy();
 });
 
+test('the name typed on the home page is on the drawn cake and goes along to the order', () => {
+  open('/');
+  fireEvent.change(screen.getByLabelText('What should we write on it?'), { target: { value: 'Sara & Ali' } });
+  expect(screen.getByRole('img', { name: /Sara & Ali/ })).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Order this cake' }));
+  expect(screen.getByLabelText<HTMLInputElement>('Writing on the cake (optional)').value).toBe('Sara & Ali');
+});
+
 test('the writing is on the cake and the order goes to WhatsApp', () => {
   open('/order');
   expect(screen.getByRole('link', { name: 'Order a cake' }).getAttribute('aria-current')).toBe('page');
@@ -88,7 +96,7 @@ test('the writing is on the cake and the order goes to WhatsApp', () => {
   fireEvent.click(screen.getByLabelText('Pistachio'));
   const opened = vi.fn();
   vi.stubGlobal('open', opened);
-  fireEvent.click(screen.getByRole('button', { name: 'Continue on WhatsApp' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Send my order on WhatsApp' }));
   const text = new URL(opened.mock.calls[0][0]).searchParams.get('text');
   expect(text).toMatch(/On the cake: Haidar\nColor: Pistachio\nPeople: 12\nNeeded: Saturday, January 5\n/);
 });
@@ -143,11 +151,11 @@ test('the contact form says Sent only after the server has the message', async (
     ['Your message', 'Do you deliver?'],
   ])
     fireEvent.change(screen.getByLabelText(label), { target: { value } });
-  fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Send my message' }));
   expect((await screen.findByRole('alert')).textContent).toMatch(/Too many/);
   expect(screen.queryByRole('button', { name: 'Sent' })).toBeNull();
   works = true;
-  fireEvent.click(await screen.findByRole('button', { name: 'Send' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Send my message' }));
   expect(await screen.findByRole('button', { name: 'Sent' })).toBeTruthy();
   expect(JSON.parse(bodies[1])).toEqual({
     name: 'Ali',

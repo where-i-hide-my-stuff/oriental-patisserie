@@ -2,7 +2,7 @@ import { ReactNode, useId } from 'react';
 import { logoPath } from './Logo';
 import { Texts } from './texts';
 
-// The shop's gold box, seen from above, on the order page. Colors come from site.css
+// The shop's gold box, seen from above, on the home and order pages. Colors come from site.css
 export type CakeColor = keyof Texts['order']['colors'];
 
 // Baking paper printed with the shop's logo

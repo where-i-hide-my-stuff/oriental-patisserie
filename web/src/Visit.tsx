@@ -9,7 +9,7 @@ export function Visit() {
     <>
       <dl>
         <div>
-          <dt>{t.about.address}</dt>
+          <dt className="hidden">{t.about.address}</dt>
           <dd>
             <Fact value={brand.address?.[language]} what={t.about.address} />
             <br />
@@ -17,13 +17,13 @@ export function Visit() {
           </dd>
         </div>
         <div>
-          <dt>{t.about.hours}</dt>
+          <dt className="hidden">{t.about.hours}</dt>
           <dd>
             <Fact value={brand.hours?.[language]} what={t.about.hours} />
           </dd>
         </div>
         <div>
-          <dt>{t.about.phone}</dt>
+          <dt className="hidden">{t.about.phone}</dt>
           <dd>
             {brand.phone ? (
               <a dir="ltr" href={`tel:${brand.phone.replace(/[^+\d]/g, '')}`}>
@@ -35,7 +35,7 @@ export function Visit() {
           </dd>
         </div>
         <div>
-          <dt>{t.about.delivery}</dt>
+          <dt className="hidden">{t.about.delivery}</dt>
           <dd>
             <Fact value={brand.delivery?.[language]} what={t.about.delivery} />
           </dd>

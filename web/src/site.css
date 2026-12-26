@@ -13,20 +13,22 @@
     text-wrap: balance;
   }
   h1 {
-    font-size: clamp(2.4rem, 1.6rem + 3.4vw, 4.25rem);
+    font-size: clamp(2.5rem, 1.5rem + 4.4vw, 4.5rem);
     font-weight: 700;
+    line-height: 1.05;
   }
   h2 {
-    font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
     font-weight: 600;
   }
   h3 {
-    font-size: 1.35rem;
+    font-size: 1.5rem;
     font-weight: 600;
   }
   p {
     max-width: 36rem;
     margin: 0;
+    text-wrap: pretty;
   }
   a {
     color: inherit;
@@ -40,11 +42,22 @@
     width: 100%;
     padding-inline: var(--side);
   }
+  /* The gold band under the header: the same on every page */
+  .band {
+    display: grid;
+    gap: 0.75rem;
+    padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2rem, 5vw, 4rem);
+    background: var(--gold);
+    color: var(--on-gold);
+  }
+  .band p {
+    font-size: 1.25rem;
+  }
   .page {
     display: grid;
     gap: 2rem;
     justify-items: start;
-    padding-block: clamp(2.5rem, 6vw, 5rem);
+    padding-block: clamp(2rem, 5vw, 4rem) clamp(4rem, 8vw, 6rem);
   }
   .hidden {
     position: absolute;
@@ -90,21 +103,20 @@
     color: var(--ink);
   }
 
-  /* Header: the tab of the current page joins the page below it */
+  /* Header: a thick bar marks the current page */
   .top {
     --focus: #fff;
     display: flex;
     flex-wrap: wrap;
-    align-items: end;
+    align-items: center;
     gap: 0.75rem 1.5rem;
-    padding: 1rem var(--side) 0;
+    padding: 1rem var(--side);
     background: var(--gold);
     color: var(--on-gold);
   }
   .brand {
     display: grid;
     margin-inline-end: auto;
-    padding-block-end: 0.75rem;
     text-decoration: none;
   }
   .logo {
@@ -122,35 +134,26 @@
   .top nav a {
     display: grid;
     place-items: center;
-    min-height: 3rem;
-    padding-inline: 1.25rem;
-    border-radius: 0.6rem 0.6rem 0 0;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border-block-end: 4px solid transparent;
     text-decoration: none;
     white-space: nowrap;
   }
   .top nav a:not([aria-current]):hover {
-    text-decoration: underline;
-    text-underline-offset: 0.35rem;
+    border-color: #c9a33c;
   }
   .top nav a[aria-current] {
-    background: var(--page);
-    color: var(--text);
-    font-weight: 600;
-  }
-  .top nav a:focus-visible {
-    outline-offset: -5px;
-  }
-  .top nav a[aria-current]:focus-visible {
-    --focus: var(--brand);
+    border-color: var(--butter);
+    font-weight: 700;
   }
   .language {
     align-self: center;
     min-height: 2.75rem;
-    margin-block-end: 0.75rem;
-    padding: 0 0.9rem;
-    border: 1px solid currentColor;
+    padding: 0 1rem;
+    border: 0;
     border-radius: 0.5rem;
-    background: none;
+    background: #7a5600;
     color: inherit;
     font: inherit;
     cursor: pointer;
@@ -180,15 +183,10 @@
   .button:hover {
     background: light-dark(#5f4400, #f5d683);
   }
+  /* Second choice, only on gold */
   .button.outline {
     border-color: currentColor;
     background: none;
-    color: var(--brand);
-  }
-  .button.outline:hover {
-    border-color: var(--brand);
-    background: var(--brand);
-    color: var(--on-brand);
   }
   .button.light {
     border-color: #fff;
@@ -197,6 +195,16 @@
   }
   .button.light:hover {
     background: #f6e7bd;
+  }
+  /* For a button that is repeated many times on a page */
+  .button.soft {
+    border-color: transparent;
+    background: var(--tint);
+    color: var(--brand);
+  }
+  .button.soft:hover {
+    background: var(--brand);
+    color: var(--on-brand);
   }
   .actions {
     display: flex;
@@ -244,31 +252,67 @@
     translate: 130%;
   }
 
-  /* First screen */
+  /* First screen: the photo stands on the gold band and reaches over its edge */
   .hero {
+    --over: 9rem;
     display: grid;
     gap: 2rem 4rem;
-    align-items: center;
-    padding-block: clamp(2rem, 5vw, 4rem);
   }
-  .hero-text {
+  .hero-band {
     display: grid;
-    gap: 1.25rem;
+    gap: 1.5rem;
+    align-content: center;
     justify-items: start;
+    margin-inline: calc(-1 * var(--side));
+    padding: clamp(1.5rem, 4vw, 3rem) var(--side) var(--over);
+    background: var(--gold);
+    color: var(--on-gold);
   }
-  .hero-text p {
+  .hero-band p {
+    max-width: 28rem;
     font-size: 1.25rem;
   }
-  .hero-text .actions {
-    margin-block-start: 0.5rem;
+  .button.outline {
+    color: #fff;
+  }
+  .button.outline:hover {
+    border-color: #fff;
+    background: #fff;
+    color: var(--ink);
   }
   .hero-picture {
     display: block;
     width: 100%;
     height: auto;
-    max-width: 34rem;
-    justify-self: center;
-    border-radius: 0.6rem;
+    margin-block-start: calc(-1 * var(--over));
+    border-radius: 0.5rem;
+    /* A wide soft shadow, and a small dark one where the photo touches the page */
+    box-shadow:
+      0 1.5rem 3rem rgb(46 26 18 / 0.25),
+      0 0.25rem 0.5rem rgb(46 26 18 / 0.2);
+  }
+  .points {
+    display: grid;
+    gap: 0.75rem;
+    align-content: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1.125rem;
+  }
+  .points li {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .points li::before {
+    content: '';
+    width: 0.4rem;
+    height: 0.8rem;
+    margin: 0.3rem 0 0 0.4rem;
+    border: solid var(--brand);
+    border-width: 0 3px 3px 0;
+    rotate: 45deg;
   }
 
   /* The drawn box */
@@ -343,45 +387,53 @@
     font-family: var(--display);
     font-weight: 700;
   }
-  /* What we make */
+  /* What we make: the main thing is the biggest */
   .make {
     display: grid;
-    gap: 1.5rem;
-    padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 7vw, 6rem);
+    gap: 2rem;
+    padding-block: clamp(3rem, 8vw, 6rem);
   }
   .kinds {
     display: grid;
-    gap: 1rem;
+    gap: 2.5rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
+  .kinds li {
+    display: grid;
+    gap: 0.25rem;
+    align-content: start;
+  }
+  .kinds li > p {
+    color: var(--quiet);
+  }
   .kind {
     display: grid;
-    grid-template-columns: 8rem minmax(0, 1fr);
-    gap: 1.25rem;
-    align-items: center;
+    gap: 1rem;
     text-decoration: none;
   }
-  .kind-picture {
-    display: block;
-    aspect-ratio: 1;
+  .kind-picture,
+  .item-picture {
+    display: grid;
+    aspect-ratio: 4 / 3;
     overflow: hidden;
-    border-radius: 0.6rem;
+    border-radius: 0.5rem;
     background: var(--gold);
+    color: var(--on-gold);
   }
-  .kind-picture img {
+  .kind-picture img,
+  .item-picture img {
     display: block;
     width: 100%;
     height: 100%;
+    min-height: 0;
     object-fit: cover;
   }
-  .kind-picture .logo {
-    box-sizing: border-box;
-    width: 100%;
-    height: 100%;
-    padding: 18%;
-    color: var(--on-gold);
+  .kind-picture .logo,
+  .item-picture .logo {
+    place-self: center;
+    width: 55%;
   }
   .kind-name {
     display: flex;
@@ -390,7 +442,10 @@
     color: var(--brand);
     font-family: var(--display);
     font-size: 1.5rem;
-    font-weight: 600;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .kind:hover .kind-name {
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.35rem;
@@ -422,39 +477,45 @@
     margin-inline: calc(-1 * var(--side));
   }
 
-  /* How to order */
+  /* Your name on the cake, and what happens next */
   .how {
-    background: light-dark(#f8efd8, var(--surface));
+    background: var(--tint);
   }
   .how .wrap {
     display: grid;
-    gap: 1.75rem;
-    justify-items: start;
-    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    gap: 2rem 4rem;
+    align-items: center;
+    padding-block: clamp(3rem, 7vw, 6rem);
+  }
+  .how .cake-box {
+    max-width: 28rem;
+    justify-self: center;
+  }
+  .how-text {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 30rem;
   }
   .how ol {
     display: grid;
-    gap: 1rem 2.5rem;
-    width: 100%;
-    margin: 0;
+    gap: 0.75rem;
+    margin: 0.5rem 0 0;
     padding: 0;
     list-style: none;
     counter-reset: step;
   }
   .how li {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 1rem;
-    align-items: center;
-    font-size: 1.15rem;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: baseline;
     counter-increment: step;
   }
   .how li::before {
     content: counter(step);
-    min-width: 2.2rem;
     color: var(--brand);
     font-family: var(--display);
-    font-size: 3.25rem;
+    font-size: 2rem;
     font-weight: 700;
     line-height: 1;
   }
@@ -569,30 +630,44 @@
     width: 100%;
   }
   .menu {
-    margin: 1rem 0 0;
+    display: grid;
+    gap: 2.5rem 2rem;
+    margin: 1.5rem 0 0;
     padding: 0;
     list-style: none;
   }
-  .menu li {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem 1.5rem;
-    align-items: center;
-    padding-block: 1.25rem;
-    border-block-start: 1px solid var(--line);
+  .page > section + section {
+    margin-block-start: 2rem;
   }
-  .menu img {
-    width: 8rem;
-    height: 8rem;
-    border-radius: 0.6rem;
-    object-fit: cover;
+  .menu li {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+  }
+  .menu .item-picture {
+    grid-row: span 2;
+    aspect-ratio: 1;
+  }
+  .menu .item-picture .logo {
+    width: 65%;
   }
   .item-text {
-    flex: 1 1 9rem;
-    min-width: 0;
+    display: grid;
+    gap: 0.25rem;
   }
-  .price {
-    font-weight: 600;
+  .item-text p {
+    color: var(--quiet);
+  }
+  .item-text .price {
+    color: var(--text);
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+  .menu .button {
+    justify-self: start;
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
   }
 
   /* Address, hours and phone */
@@ -608,23 +683,13 @@
     gap: 1.25rem 2rem;
     margin: 1.5rem 0 2rem;
   }
-  .visit dt {
-    font-weight: 600;
-  }
   .visit dd {
     margin: 0;
-  }
-  .visit .button.outline {
-    color: #fff;
-  }
-  .visit .button.outline:hover {
-    border-color: #fff;
-    background: #fff;
-    color: var(--ink);
+    font-size: 1.125rem;
   }
   .about .visit {
     padding: clamp(1.5rem, 4vw, 2.5rem);
-    border-radius: 0.6rem;
+    border-radius: 0.5rem;
   }
   .bottom .visit .wrap {
     padding-block: clamp(2.5rem, 6vw, 4rem);
@@ -675,6 +740,11 @@
   }
 }
 
+@media (max-width: 55.99rem) {
+  .site .top nav a {
+    padding-inline: 0.7rem;
+  }
+}
 @media (max-width: 47.99rem) {
   .site .top {
     column-gap: 0.75rem;
@@ -692,36 +762,80 @@
     order: 1;
     flex: 1 1 100%;
     justify-content: space-between;
-    margin-inline: calc(0.5rem - var(--side));
   }
   .site .top nav a {
-    flex: 1 1 auto;
-    padding-inline: 0.5rem;
+    padding-inline: 0.25rem;
   }
 }
 @media (min-width: 40rem) {
   .site {
+    .hero-picture {
+      max-height: 30rem;
+      object-fit: cover;
+      object-position: 50% 80%;
+    }
     .pair {
       grid-template-columns: 1fr 1fr;
     }
-    .kinds,
-    .how ol {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.5rem;
+    .kinds {
+      grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      gap: 2.5rem 2rem;
     }
-    .kind {
+    .kinds li:first-child {
+      grid-row: span 2;
+      grid-template-rows: 1fr auto;
+    }
+    .kinds li:first-child .kind {
+      grid-template-rows: minmax(0, 1fr) auto;
+    }
+    .kinds li:first-child .kind-picture {
+      aspect-ratio: auto;
+      min-height: 100%;
+      contain: size;
+    }
+    .menu {
+      grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    }
+    .menu li {
       grid-template-columns: minmax(0, 1fr);
-      gap: 0.75rem;
+      grid-template-rows: auto 1fr auto;
     }
-    .kind-name {
-      font-size: 1.75rem;
+    .menu .item-picture {
+      grid-row: auto;
+    }
+    .item-text {
+      align-content: start;
     }
   }
 }
 @media (min-width: 56rem) {
   .site {
     .hero {
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      --over: 4rem;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      grid-template-rows: auto 11rem;
+      gap: 0 5rem;
+    }
+    .hero-band {
+      grid-area: 1 / 1 / 2 / 3;
+      /* The text stays left of the photo */
+      padding-inline-end: calc(var(--side) + 45%);
+    }
+    .hero-picture {
+      grid-area: 1 / 2 / 3 / 3;
+      height: 100%;
+      max-height: 44rem;
+      margin-block-start: 1rem;
+      object-fit: cover;
+      object-position: 50% 80%;
+    }
+    .points {
+      grid-area: 2 / 1 / 3 / 2;
+      align-content: end;
+    }
+    .how .wrap {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
     }
     .kitchen img {
       width: calc(100% + var(--side));
@@ -733,26 +847,17 @@
     .kitchen .wrap {
       grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     }
-    .hero-picture {
-      justify-self: end;
-    }
     .page.order,
     .page.about {
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
       gap: 2.5rem 5rem;
       align-items: start;
     }
-    .page.about h1 {
-      grid-column: span 2;
-    }
-    .page.order {
-      grid-template-rows: auto 1fr;
-    }
     .order-cake {
       position: sticky;
       inset-block-start: 1.5rem;
       grid-column: 2;
-      grid-row: 1 / span 2;
+      grid-row: 1;
       max-width: 27rem;
     }
   }

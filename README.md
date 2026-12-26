@@ -29,6 +29,10 @@ While something is missing, the website shows a yellow "Draft" bar and marks the
 | The WhatsApp message                   | `web/src/whatsapp.ts`                            |
 | Staff pages                            | `web/src/Staff.tsx`, `Items.tsx`, `Messages.tsx` |
 
+**Design:** follows four books: Don't Make Me Think (say what the site is, show where you are, few words),
+Seductive Web Copy (short benefits, captions, buttons that say what happens), Refactoring UI (fixed sizes, one main
+button, few borders) and The Non-Designer's Design Book (strong contrast, one left edge, the same gold band everywhere).
+
 **Photos:** the home page uses the files in `web/src/photos/`. The menu uses the pictures added at `/staff`.
 
 **Starter menu:** `npm run menu:starter -w api` (after `npm run build`) fills an empty menu with samples made from

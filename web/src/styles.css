@@ -40,6 +40,7 @@
   --field: light-dark(#fff, #2a1c16);
   --brand: light-dark(#7d5900, #e9bf55);
   --on-brand: light-dark(#fff, #2e1a12);
+  --tint: light-dark(#f8efd8, #33231b);
   --surface: light-dark(#f7f0ea, #2a1c16);
   --error: light-dark(#a51d32, #ffa3ae);
 

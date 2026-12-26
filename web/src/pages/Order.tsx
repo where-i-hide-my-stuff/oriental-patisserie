@@ -2,6 +2,7 @@ import { FormEvent, useState } from 'react';
 import { CakeBox, CakeColor } from '../art';
 import { brand } from '../brand';
 import { useLanguage } from '../language';
+import { PageTop } from '../PageTop';
 import { CakeOrder, cakeMessage, whatsappLink } from '../whatsapp';
 
 const colors: CakeColor[] = ['raspberry', 'butter', 'pistachio', 'sky', 'cocoa'];
@@ -36,89 +37,88 @@ export function Order({ query }: { query: URLSearchParams }) {
   }
 
   return (
-    <div className="wrap page order">
-      <div className="order-intro">
-        <h1>{t.order.heading}</h1>
-      </div>
-
-      <div className="order-cake">
-        <CakeBox name={order.name ?? ''} color={order.color} label={`${t.order.name}: ${order.name || '-'}`} />
-        <p>{t.order.drawing}</p>
-      </div>
-
-      <form onSubmit={send}>
-        {order.cake && (
-          <p className="picked">
-            {t.order.cake}: <strong dir="auto">{order.cake}</strong>
-          </p>
-        )}
-        <div className="field">
-          <label htmlFor="name">{optional(t.order.name)}</label>
-          <input {...field('name')} maxLength={40} autoComplete="off" />
+    <>
+      <PageTop heading={t.order.heading} text={t.order.intro} />
+      <div className="wrap page order">
+        <div className="order-cake">
+          <CakeBox name={order.name ?? ''} color={order.color} label={`${t.order.name}: ${order.name || '-'}`} />
+          <p>{t.order.drawing}</p>
         </div>
 
-        <fieldset className="choices swatches">
-          <legend>{t.order.color}</legend>
-          {colors.map((color) => (
-            <label key={color}>
-              <input type="radio" name="color" checked={order.color === color} onChange={() => set({ color })} />
-              <span>
-                <i className={`dot cake-${color}`} />
-                {t.order.colors[color]}
-              </span>
-            </label>
-          ))}
-        </fieldset>
-
-        <div className="pair">
+        <form onSubmit={send}>
+          {order.cake && (
+            <p className="picked">
+              {t.order.cake}: <strong dir="auto">{order.cake}</strong>
+            </p>
+          )}
           <div className="field">
-            <label htmlFor="people">{t.order.people}</label>
-            <input {...field('people')} type="number" inputMode="numeric" min={1} max={1000} step={1} required />
+            <label htmlFor="name">{optional(t.order.name)}</label>
+            <input {...field('name')} maxLength={40} autoComplete="off" />
           </div>
-          <div className="field">
-            <label htmlFor="date">{t.order.date}</label>
-            <input
-              {...field('date')}
-              type="date"
-              min={dayFromNow(brand.daysAhead ?? 0)}
-              required
-              aria-describedby={brand.daysAhead ? 'date-hint' : undefined}
-            />
-            {brand.daysAhead && <small id="date-hint">{t.order.daysAhead(brand.daysAhead)}</small>}
-          </div>
-        </div>
 
-        <fieldset className="choices">
-          <legend>{t.order.receive}</legend>
-          {(['pickup', 'delivery'] as const).map((receive) => (
-            <label key={receive}>
+          <fieldset className="choices swatches">
+            <legend>{t.order.color}</legend>
+            {colors.map((color) => (
+              <label key={color}>
+                <input type="radio" name="color" checked={order.color === color} onChange={() => set({ color })} />
+                <span>
+                  <i className={`dot cake-${color}`} />
+                  {t.order.colors[color]}
+                </span>
+              </label>
+            ))}
+          </fieldset>
+
+          <div className="pair">
+            <div className="field">
+              <label htmlFor="people">{t.order.people}</label>
+              <input {...field('people')} type="number" inputMode="numeric" min={1} max={1000} step={1} required />
+            </div>
+            <div className="field">
+              <label htmlFor="date">{t.order.date}</label>
               <input
-                type="radio"
-                name="receive"
-                checked={order.receive === receive}
-                onChange={() => set({ receive })}
+                {...field('date')}
+                type="date"
+                min={dayFromNow(brand.daysAhead ?? 0)}
+                required
+                aria-describedby={brand.daysAhead ? 'date-hint' : undefined}
               />
-              <span>{t.order[receive]}</span>
-            </label>
-          ))}
-        </fieldset>
+              {brand.daysAhead && <small id="date-hint">{t.order.daysAhead(brand.daysAhead)}</small>}
+            </div>
+          </div>
 
-        <div className="field">
-          <label htmlFor="flavor">{optional(t.order.flavor)}</label>
-          <input {...field('flavor')} maxLength={60} />
-        </div>
-        <div className="field">
-          <label htmlFor="note">{optional(t.order.note)}</label>
-          <textarea {...field('note')} rows={3} maxLength={400} aria-describedby="note-hint" />
-          <small id="note-hint">{t.order.noteHint}</small>
-        </div>
+          <fieldset className="choices">
+            <legend>{t.order.receive}</legend>
+            {(['pickup', 'delivery'] as const).map((receive) => (
+              <label key={receive}>
+                <input
+                  type="radio"
+                  name="receive"
+                  checked={order.receive === receive}
+                  onChange={() => set({ receive })}
+                />
+                <span>{t.order[receive]}</span>
+              </label>
+            ))}
+          </fieldset>
 
-        <div className="send">
-          <button className="button">{t.order.send}</button>
-          <p>{t.order.after}</p>
-        </div>
-        {!brand.whatsapp && <p className="todo-note">{t.order.noNumber}</p>}
-      </form>
-    </div>
+          <div className="field">
+            <label htmlFor="flavor">{optional(t.order.flavor)}</label>
+            <input {...field('flavor')} maxLength={60} />
+          </div>
+          <div className="field">
+            <label htmlFor="note">{optional(t.order.note)}</label>
+            <textarea {...field('note')} rows={3} maxLength={400} aria-describedby="note-hint" />
+            <small id="note-hint">{t.order.noteHint}</small>
+          </div>
+
+          <div className="send">
+            <button className="button">{t.order.send}</button>
+            <p>{t.order.after}</p>
+          </div>
+          {!brand.whatsapp && <p className="todo-note">{t.order.noNumber}</p>}
+        </form>
+      </div>
+    </>
   );
 }

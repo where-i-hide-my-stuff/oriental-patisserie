@@ -53,7 +53,7 @@ export function Site() {
       {isDraft && <p className="draft">{t.draft}</p>}
       <header className="top">
         <Link to="/" className="brand">
-          <Logo />
+          <Logo label={brand.name} />
           <span className="tagline">{t.tagline}</span>
         </Link>
         <nav aria-label={t.nav.label}>
