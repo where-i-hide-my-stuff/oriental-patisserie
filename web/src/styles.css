@@ -1,14 +1,14 @@
 /* Colors, fonts and spacing for the whole website. The gold comes from the shop's logo */
 @font-face {
-  font-family: Marhey;
-  src: url('./fonts/marhey-latin-wght-normal.woff2') format('woff2');
-  font-weight: 300 700;
+  font-family: 'El Messiri';
+  src: url('./fonts/el-messiri-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 700;
   font-display: swap;
 }
 @font-face {
-  font-family: Marhey;
-  src: url('./fonts/marhey-arabic-wght-normal.woff2') format('woff2');
-  font-weight: 300 700;
+  font-family: 'El Messiri';
+  src: url('./fonts/el-messiri-arabic-wght-normal.woff2') format('woff2');
+  font-weight: 400 700;
   font-display: swap;
   unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
 }
@@ -28,7 +28,7 @@
 
 :root {
   color-scheme: light dark;
-  --display: Marhey, 'Trebuchet MS', sans-serif;
+  --display: 'El Messiri', 'Trebuchet MS', sans-serif;
   --font: 'Readex Pro', system-ui, sans-serif;
 
   --gold: #936901;
@@ -43,14 +43,10 @@
   --surface: light-dark(#f7f0ea, #2a1c16);
   --error: light-dark(#a51d32, #ffa3ae);
 
-  --raspberry: #cf3a5e;
   --butter: #f5cf62;
-  --pistachio: #a9c27a;
-  --sky: #86bfdd;
-  --cocoa: #5b3525;
   --ink: #2e1a12;
 
-  --radius: 0.75rem;
+  --radius: 0.5rem;
   --space: 1rem;
   background: var(--page);
   color: var(--text);

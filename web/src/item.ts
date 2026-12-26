@@ -14,3 +14,5 @@ export type Item = {
   // Changes with the picture; null when there is none
   imageVersion: number | null;
 };
+
+export const picture = (item: Item) => `/api/v1/items/${item.id}/image?v=${item.imageVersion}`;

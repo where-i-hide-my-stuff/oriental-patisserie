@@ -3,28 +3,24 @@ import { Language, texts, Texts } from './texts';
 
 export type CakeOrder = {
   cake?: string;
-  occasion?: keyof Texts['order']['occasions'];
   name?: string;
   color?: keyof Texts['order']['colors'];
   people?: string;
   flavor?: string;
   date?: string;
-  time?: string;
   receive?: 'pickup' | 'delivery';
   note?: string;
-  customer?: string;
 };
 
-// 2030-01-05 and 17:00 become "Saturday, January 5, 5:00 PM"
-export function when(date: string | undefined, time: string | undefined, language: Language) {
+// 2030-01-05 becomes "Saturday, January 5"
+export function when(date: string | undefined, language: Language) {
   if (!date) return '';
-  const day = new Date(`${date}T${time || '12:00'}`);
+  const day = new Date(`${date}T12:00`);
   if (isNaN(day.getTime())) return '';
   return new Intl.DateTimeFormat(language === 'ar' ? 'ar-LB-u-nu-latn' : 'en-US', {
     weekday: 'long',
     month: 'long',
     day: 'numeric',
-    ...(time && { hour: 'numeric', minute: '2-digit' }),
   }).format(day);
 }
 
@@ -33,15 +29,13 @@ export function cakeMessage(order: CakeOrder, language: Language) {
   const { message, order: form } = texts[language];
   const lines: [string, string | undefined][] = [
     [message.cake, order.cake],
-    [message.occasion, order.occasion && form.occasions[order.occasion]],
     [message.name, order.name],
     [message.color, order.color && form.colors[order.color]],
     [message.people, order.people],
     [message.flavor, order.flavor],
-    [message.when, when(order.date, order.time, language)],
+    [message.when, when(order.date, language)],
     [message.receive, order.receive && message[order.receive]],
     [message.note, order.note],
-    [message.customer, order.customer],
   ];
   const filled = lines.flatMap(([label, value]) => (value?.trim() ? [`${label}: ${value.trim()}`] : []));
   return [message.greeting, ...filled].join('\n');

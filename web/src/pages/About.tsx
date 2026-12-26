@@ -1,14 +1,11 @@
 import { FormEvent, useState } from 'react';
 import { api } from '../api';
-import { Arrow } from '../art';
-import { brand } from '../brand';
 import { useLanguage } from '../language';
-import { Fact } from '../Site';
 import { useBusy } from '../useBusy';
-import { whatsappLink } from '../whatsapp';
+import { Visit } from '../Visit';
 
 export function About() {
-  const { language, t } = useLanguage();
+  const { t } = useLanguage();
   const [busy, once] = useBusy();
   const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
@@ -31,46 +28,10 @@ export function About() {
 
   return (
     <div className="wrap page about">
-      <div className="about-intro">
-        <h1>{t.about.heading}</h1>
-        <p>{t.about.intro}</p>
-        <a className="arrow-link" href={brand.instagram} target="_blank" rel="noreferrer">
-          {t.about.instagram}
-          <Arrow />
-        </a>
-      </div>
-
+      <h1>{t.nav.about}</h1>
       <section aria-labelledby="visit" className="visit">
         <h2 id="visit">{t.about.visit}</h2>
-        <dl>
-          <dt>{t.about.address}</dt>
-          <dd>
-            <Fact value={brand.address?.[language]} what={t.about.address} />
-            <br />
-            {t.about.city}
-          </dd>
-          <dt>{t.about.hours}</dt>
-          <dd>
-            <Fact value={brand.hours?.[language]} what={t.about.hours} />
-          </dd>
-          <dt>{t.about.phone}</dt>
-          <dd>
-            {brand.phone ? (
-              <a dir="ltr" href={`tel:${brand.phone.replace(/[^+\d]/g, '')}`}>
-                {brand.phone}
-              </a>
-            ) : (
-              <Fact value={null} what={t.about.phone} />
-            )}
-          </dd>
-          <dt>{t.about.delivery}</dt>
-          <dd>
-            <Fact value={brand.delivery?.[language]} what={t.about.delivery} />
-          </dd>
-        </dl>
-        <a className="button light" href={whatsappLink(t.message.question)} target="_blank" rel="noreferrer">
-          {t.about.whatsapp}
-        </a>
+        <Visit />
       </section>
 
       <section aria-labelledby="write" className="write">

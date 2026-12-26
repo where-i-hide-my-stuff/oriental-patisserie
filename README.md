@@ -1,6 +1,6 @@
 # Oriental Pâtisserie
 
-Website of a pastry shop in Tyre, Lebanon, in Arabic and English. Visitors see the menu, design a cake
+Website of a pastry shop in Tyre, Lebanon, in Arabic and English. Visitors see the menu, describe a cake
 and send the order on WhatsApp. Staff sign in at `/staff` to change the menu, prices and pictures, and to
 read messages. Built on the Business Template, so accounts, security and deployment work the same way.
 
@@ -9,7 +9,7 @@ read messages. Built on the Business Template, so accounts, security and deploym
 While something is missing, the website shows a yellow "Draft" bar and marks the missing details.
 
 - [ ] Fill in `web/src/brand.ts`: WhatsApp number, phone, address, hours, delivery, days ahead. `null` means not confirmed
-- [ ] The shop confirms: currency, Arabic texts and Arabic name, the gold color, the occasions and the cake colors
+- [ ] The shop confirms: currency, Arabic texts and Arabic name, the gold color and the cake colors
 - [ ] The logo file (the header shows the name in a normal font until then) and original photos, with permission
 - [ ] The real menu, added at `/staff`
 - [ ] Permission from parents before showing children or their names
@@ -17,22 +17,25 @@ While something is missing, the website shows a yellow "Draft" bar and marks the
 
 ## Where things are
 
-| Change | File |
-|---|---|
-| Facts about the shop | `web/src/brand.ts` |
-| Every text, English and Arabic | `web/src/texts.ts` |
-| Colors and fonts | `web/src/styles.css` |
-| Look of the public pages | `web/src/site.css` |
-| Pages | `web/src/pages/` |
-| Drawings | `web/src/art.tsx` |
-| The WhatsApp message | `web/src/whatsapp.ts` |
-| Staff pages | `web/src/Staff.tsx`, `Items.tsx`, `Messages.tsx` |
+| Change                                 | File                                             |
+| -------------------------------------- | ------------------------------------------------ |
+| Facts about the shop                   | `web/src/brand.ts`                               |
+| Every text, English and Arabic         | `web/src/texts.ts`                               |
+| Colors and fonts                       | `web/src/styles.css`                             |
+| Look of the public pages               | `web/src/site.css`                               |
+| Pages                                  | `web/src/pages/`                                 |
+| Drawings, shown until there are photos | `web/src/art.tsx`                                |
+| The WhatsApp message                   | `web/src/whatsapp.ts`                            |
+| Staff pages                            | `web/src/Staff.tsx`, `Items.tsx`, `Messages.tsx` |
+
+**Photos:** the home page takes them from the menu. The first cake with a picture is the big one, and the first
+croissant and petit four with a picture stand for their groups. No picture yet means a drawing.
 
 A price of 0 is shown as "Price on request". To give someone staff access, they create an account at
 `/staff`, then an admin changes their role there. `onlineOrders` in `brand.ts` turns the template's own
 order form back on for people who are signed in.
 
-The fonts Marhey and Readex Pro are free to use on websites (SIL Open Font License, next to the font files).
+The fonts El Messiri and Readex Pro are free to use on websites (SIL Open Font License, next to the font files).
 
 **Stack:** React, TypeScript and Vite · NestJS REST API · PostgreSQL 17 and Prisma ·
 npm workspaces, Docker Compose, Node test runner
@@ -75,32 +78,33 @@ database timeouts, backup and restore commands.
 API documentation in development, Dockerfile, CI (lint, build, tests, audit, secret and code scans),
 weekly dependency update requests.
 
-| Route | Access |
-|---|---|
-| `POST /api/v1/auth/register`, `/api/v1/auth/login` | Anyone |
-| `POST /api/v1/auth/logout` | Signed in |
-| `GET /api/v1/auth/me` | Signed in |
-| `POST /api/v1/auth/password` | Signed in |
-| `GET /api/v1/users?page=1&limit=20` | Admin |
-| `PATCH /api/v1/users/:id` (`role`, `disabled`) | Admin |
-| `GET /api/v1/health` | Anyone |
-| `POST /api/v1/auth/verify`, `/forgot`, `/reset`, `/email/confirm` | Anyone |
-| `POST /api/v1/auth/email` (change email) | Signed in |
-| `POST /api/v1/orders/:id/cancel` | Owner, while new |
-| `GET`, `POST /api/v1/orders`, `GET /api/v1/orders/:id` | Signed in (own orders; staff see all) |
-| `PATCH /api/v1/orders/:id` (`status`) | Admin, staff |
-| `GET /api/v1/items?page=1&limit=20` (returns `items` and `hasMore`) | Anyone |
-| `GET /api/v1/items/:id` | Anyone |
-| `GET /api/v1/orders/payment-info` | Signed in |
-| `GET /api/v1/items/:id/image` | Anyone |
-| `PUT` (`data`: base64 JPEG, PNG or WebP, up to 2 MB), `DELETE /api/v1/items/:id/image` | Admin, staff |
-| `POST /api/v1/contact` | Anyone |
-| `GET /api/v1/contact`, `DELETE /api/v1/contact/:id` | Admin, staff |
-| `POST /api/v1/items`, `PATCH` and `DELETE /api/v1/items/:id` (delete needs `?version=`) | Admin, staff |
+| Route                                                                                   | Access                                |
+| --------------------------------------------------------------------------------------- | ------------------------------------- |
+| `POST /api/v1/auth/register`, `/api/v1/auth/login`                                      | Anyone                                |
+| `POST /api/v1/auth/logout`                                                              | Signed in                             |
+| `GET /api/v1/auth/me`                                                                   | Signed in                             |
+| `POST /api/v1/auth/password`                                                            | Signed in                             |
+| `GET /api/v1/users?page=1&limit=20`                                                     | Admin                                 |
+| `PATCH /api/v1/users/:id` (`role`, `disabled`)                                          | Admin                                 |
+| `GET /api/v1/health`                                                                    | Anyone                                |
+| `POST /api/v1/auth/verify`, `/forgot`, `/reset`, `/email/confirm`                       | Anyone                                |
+| `POST /api/v1/auth/email` (change email)                                                | Signed in                             |
+| `POST /api/v1/orders/:id/cancel`                                                        | Owner, while new                      |
+| `GET`, `POST /api/v1/orders`, `GET /api/v1/orders/:id`                                  | Signed in (own orders; staff see all) |
+| `PATCH /api/v1/orders/:id` (`status`)                                                   | Admin, staff                          |
+| `GET /api/v1/items?page=1&limit=20` (returns `items` and `hasMore`)                     | Anyone                                |
+| `GET /api/v1/items/:id`                                                                 | Anyone                                |
+| `GET /api/v1/orders/payment-info`                                                       | Signed in                             |
+| `GET /api/v1/items/:id/image`                                                           | Anyone                                |
+| `PUT` (`data`: base64 JPEG, PNG or WebP, up to 2 MB), `DELETE /api/v1/items/:id/image`  | Admin, staff                          |
+| `POST /api/v1/contact`                                                                  | Anyone                                |
+| `GET /api/v1/contact`, `DELETE /api/v1/contact/:id`                                     | Admin, staff                          |
+| `POST /api/v1/items`, `PATCH` and `DELETE /api/v1/items/:id` (delete needs `?version=`) | Admin, staff                          |
 
 ## Still to do
 
 **Hosting**
+
 - [ ] Hosting, domain and HTTPS redirect
 - [ ] Automatic backups stored elsewhere, and a restore test on the host
 - [ ] Error monitoring, uptime alerts and cost alerts
@@ -108,6 +112,7 @@ weekly dependency update requests.
 - [ ] Security test of the deployed site
 
 **Later**
+
 - [ ] Refresh tokens (now one session of up to 1 day)
 
 ## Adding a feature
@@ -156,19 +161,19 @@ CI runs the build, tests, migration check, audit and a Docker start on every pus
 `npm start` always runs in production mode. Or build the `Dockerfile`, which applies migrations at start.
 One server serves both the API and the built website. Put it behind HTTPS: the login cookie needs it.
 
-| Setting | Value |
-|---|---|
-| `DATABASE_URL` | Your production database |
-| `JWT_SECRET` | 32+ random characters, different from development |
-| `TOTP_KEY` | Another long random value; it encrypts two-factor secrets |
-| `APP_ORIGIN` | The public address, for example `https://example.com` |
-| `HOST` | `0.0.0.0` on most hosts. Already set in the Dockerfile |
-| `PORT` | Only if your host does not set it (default 3000) |
-| `TRUST_PROXY` | Number of proxies in front, usually `1` |
-| `SMTP_URL`, `MAIL_FROM` | From your email service |
-| `ORDER_EMAIL`, `CONTACT_EMAIL` | Who hears about new orders and messages (default: `ADMIN_EMAIL`) |
-| `PAYMENT_TRANSFER_INSTRUCTIONS` | Where to send a transfer. Empty means cash on delivery only |
-| `CURRENCY`, `MAIL_LANGUAGE` | For emails: for example `USD`, and `en` or `ar` for emails to the business |
+| Setting                         | Value                                                                      |
+| ------------------------------- | -------------------------------------------------------------------------- |
+| `DATABASE_URL`                  | Your production database                                                   |
+| `JWT_SECRET`                    | 32+ random characters, different from development                          |
+| `TOTP_KEY`                      | Another long random value; it encrypts two-factor secrets                  |
+| `APP_ORIGIN`                    | The public address, for example `https://example.com`                      |
+| `HOST`                          | `0.0.0.0` on most hosts. Already set in the Dockerfile                     |
+| `PORT`                          | Only if your host does not set it (default 3000)                           |
+| `TRUST_PROXY`                   | Number of proxies in front, usually `1`                                    |
+| `SMTP_URL`, `MAIL_FROM`         | From your email service                                                    |
+| `ORDER_EMAIL`, `CONTACT_EMAIL`  | Who hears about new orders and messages (default: `ADMIN_EMAIL`)           |
+| `PAYMENT_TRANSFER_INSTRUCTIONS` | Where to send a transfer. Empty means cash on delivery only                |
+| `CURRENCY`, `MAIL_LANGUAGE`     | For emails: for example `USD`, and `en` or `ar` for emails to the business |
 
 Create the first admin with `node --env-file-if-exists=.env api/dist/seed.js`
 (needs `ADMIN_EMAIL` and `ADMIN_PASSWORD`).

@@ -1,107 +1,85 @@
-import { FormEvent, useState } from 'react';
-import { Arrow, Cake, Croissant, PetitFour } from '../art';
+import { Arrow, CakeBox, OpenBox } from '../art';
+import { Item, picture } from '../item';
 import { useLanguage } from '../language';
-import { go, Link } from '../router';
-import { cakeMessage } from '../whatsapp';
+import { Link } from '../router';
+import { useMenu } from '../useMenu';
+
+const groups = ['CAKE', 'CROISSANT', 'PETIT_FOUR'] as const;
 
 export function Home() {
   const { language, t } = useLanguage();
-  const [typed, setTyped] = useState('');
-  const name = typed.trim() || t.home.sample;
-
-  function start(e: FormEvent) {
-    e.preventDefault();
-    go(typed.trim() ? `/order?name=${encodeURIComponent(typed.trim())}` : '/order');
-  }
+  const { items, failed } = useMenu();
+  const loading = !items && !failed;
+  const photos = items?.filter((item) => item.imageVersion) ?? [];
+  // The first cake with a photo is the big picture; the next one stands for the group
+  const cakes = photos.filter((item) => item.category === 'CAKE');
+  const photoOf = (group: Item['category']) =>
+    group === 'CAKE' ? (cakes[1] ?? cakes[0]) : photos.find((item) => item.category === group);
+  const nameOf = (item: Item) => (language === 'ar' && item.nameAr) || item.name;
 
   return (
     <>
-      <section className="hero">
-        <div className="wrap">
-          <div className="hero-text">
-            <h1>{t.home.heading}</h1>
-            <p>{t.home.intro}</p>
-            <form onSubmit={start}>
-              <label htmlFor="whose">{t.home.nameLabel}</label>
-              <div className="name-row">
-                <input
-                  id="whose"
-                  value={typed}
-                  onChange={(e) => setTyped(e.target.value)}
-                  placeholder={t.home.sample}
-                  maxLength={24}
-                  autoComplete="off"
-                />
-                <button className="button light">{t.home.start}</button>
-              </div>
-            </form>
-            <Link to="/menu" className="arrow-link">
+      <section className="wrap hero">
+        <div className="hero-text">
+          <h1>{t.home.heading}</h1>
+          <p>{t.home.intro}</p>
+          <div className="actions">
+            <Link to="/order" className="button">
+              {t.nav.order}
+            </Link>
+            <Link to="/menu" className="button outline">
               {t.home.menu}
-              <Arrow />
             </Link>
           </div>
-          <Cake name={name} label={`${t.order.name}: ${name}`} />
+        </div>
+        <div className="hero-picture">
+          {loading ? null : cakes[0] ? (
+            <img src={picture(cakes[0])} alt={nameOf(cakes[0])} width="900" height="900" />
+          ) : (
+            <CakeBox name={t.home.onCake} label={t.home.drawing} />
+          )}
         </div>
       </section>
 
       <section className="wrap make" aria-labelledby="make">
         <h2 id="make">{t.home.makeHeading}</h2>
-        <div className="kinds">
-          <article className="kind kind-cakes">
-            <div>
-              <h3>{t.home.cakes.name}</h3>
-              <p>{t.home.cakes.text}</p>
-              <Link to="/order" className="button outline">
-                {t.nav.order}
-              </Link>
-            </div>
-            <Swatches />
-          </article>
-          <article className="kind kind-croissants">
-            <Croissant />
-            <h3>{t.home.croissants.name}</h3>
-            <p>{t.home.croissants.text}</p>
-          </article>
-          <article className="kind kind-petit">
-            <PetitFour />
-            <h3>{t.home.petitFour.name}</h3>
-            <p>{t.home.petitFour.text}</p>
-          </article>
-        </div>
+        <ul className="kinds">
+          {groups.map((group) => {
+            const photo = photoOf(group);
+            return (
+              <li key={group}>
+                <Link to={`/menu?group=${group}`} className="kind">
+                  <span className="kind-picture">
+                    {loading ? null : photo ? (
+                      <img src={picture(photo)} alt="" width="600" height="600" />
+                    ) : (
+                      <OpenBox group={group} />
+                    )}
+                  </span>
+                  <span className="kind-name">
+                    {t.menu.groups[group]}
+                    <Arrow />
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
       <section className="how" aria-labelledby="how">
         <div className="wrap">
-          <div>
-            <h2 id="how">{t.home.howHeading}</h2>
-            <ol>
-              {t.home.steps.map((step) => (
-                <li key={step.name}>
-                  <h3>{step.name}</h3>
-                  <p>{step.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <figure className="chat">
-            <figcaption>{t.home.chatLabel}</figcaption>
-            <p>{cakeMessage({ occasion: 'birthday', name, color: 'raspberry', people: '12' }, language)}</p>
-          </figure>
+          <h2 id="how">{t.home.howHeading}</h2>
+          <ol>
+            {t.home.steps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+          <Link to="/order" className="button">
+            {t.nav.order}
+          </Link>
         </div>
       </section>
     </>
-  );
-}
-
-// Three small cakes in other colors, to show that the look can change
-function Swatches() {
-  const { t } = useLanguage();
-  const [first, second, third] = t.home.trio;
-  return (
-    <div className="trio" aria-hidden="true">
-      <Cake name={first} color="butter" label="" />
-      <Cake name={second} color="sky" label="" />
-      <Cake name={third} color="pistachio" label="" />
-    </div>
   );
 }

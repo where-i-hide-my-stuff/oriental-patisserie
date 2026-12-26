@@ -7,12 +7,13 @@ import { Menu } from './pages/Menu';
 import { Order } from './pages/Order';
 import { Link, useAddress } from './router';
 import { Texts } from './texts';
+import { Visit } from './Visit';
 import './site.css';
 
 const pages: Record<string, { title: keyof Texts['titles']; show: (query: URLSearchParams) => ReactNode }> = {
   '/': { title: 'home', show: () => <Home /> },
-  '/menu': { title: 'menu', show: () => <Menu /> },
-  // The key starts a fresh form when another cake is chosen
+  // The key starts the page fresh when the link asks for another group or cake
+  '/menu': { title: 'menu', show: (query) => <Menu key={String(query)} query={query} /> },
   '/order': { title: 'order', show: (query) => <Order key={String(query)} query={query} /> },
   '/about': { title: 'about', show: () => <About /> },
 };
@@ -37,6 +38,7 @@ export function Site() {
   }, [path]);
 
   const links = [
+    ['/', t.nav.home],
     ['/menu', t.nav.menu],
     ['/order', t.nav.order],
     ['/about', t.nav.about],
@@ -49,8 +51,8 @@ export function Site() {
       </a>
       {isDraft && <p className="draft">{t.draft}</p>}
       <header className="top">
-        <Link to="/" className="wordmark" current={path === '/'}>
-          {brand.name}
+        <Link to="/" className="brand">
+          <span className="wordmark">{brand.name}</span> <span className="tagline">{t.tagline}</span>
         </Link>
         <nav aria-label={t.nav.label}>
           {links.map(([to, name]) => (
@@ -81,21 +83,20 @@ export function Site() {
         )}
       </main>
       <footer className="bottom">
-        <div className="wrap">
-          <p className="wordmark">{brand.name}</p>
-          <p>{t.about.city}</p>
-          <a href={brand.instagram} target="_blank" rel="noreferrer">
-            Instagram
-          </a>
+        {/* The contact page already shows this */}
+        {path !== '/about' && (
+          <section className="visit" aria-labelledby="find-us">
+            <div className="wrap">
+              <h2 id="find-us">{t.about.visit}</h2>
+              <Visit />
+            </div>
+          </section>
+        )}
+        <div className="wrap last">
+          <span>{brand.name}</span>
           <a href="/staff">{t.footer.staff}</a>
         </div>
       </footer>
     </div>
   );
-}
-
-// A fact about the shop, or a marked placeholder while it is not confirmed
-export function Fact({ value, what }: { value: string | null | undefined; what: string }) {
-  const { t } = useLanguage();
-  return value ? <>{value}</> : <mark className="todo">{t.toConfirm(what)}</mark>;
 }

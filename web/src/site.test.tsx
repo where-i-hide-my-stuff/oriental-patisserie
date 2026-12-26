@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import { topperLines } from './art';
+import { nameLines } from './art';
 import { LanguageProvider } from './language';
 import { Site } from './Site';
 import { cakeMessage, whatsappLink, when } from './whatsapp';
@@ -42,13 +42,13 @@ test('the message holds only what was filled in, in the right language', () => {
   expect(cakeMessage({ name: ' Sara ', flavor: '  ', receive: 'pickup' }, 'en')).toBe(
     'Hello! I would like to order a cake.\nOn the cake: Sara\nPickup or delivery: Pickup',
   );
-  expect(cakeMessage({ occasion: 'wedding' }, 'ar')).toMatch(/المناسبة: زفاف$/);
+  expect(cakeMessage({ color: 'sky' }, 'ar')).toMatch(/اللون: أزرق سماوي$/);
 });
 
 test('days are written out, and a half-typed day is left out', () => {
-  expect(when('2030-01-05', '17:00', 'en')).toMatch(/^Saturday, January 5.*5:00.PM$/);
-  expect(when('2030-01-05', '17:00', 'ar')).toMatch(/السبت.*5/);
-  expect(when('20', '', 'en')).toBe('');
+  expect(when('2030-01-05', 'en')).toBe('Saturday, January 5');
+  expect(when('2030-01-05', 'ar')).toMatch(/السبت.*5/);
+  expect(when('20', 'en')).toBe('');
 });
 
 test('names and line breaks survive the WhatsApp link', () => {
@@ -58,34 +58,48 @@ test('names and line breaks survive the WhatsApp link', () => {
 });
 
 test('long names go on two lines', () => {
-  expect(topperLines('Sara')).toEqual(['Sara']);
-  expect(topperLines('Happy birthday Ali')).toEqual(['Happy', 'birthday Ali']);
-  expect(topperLines('Konstantinopel')).toEqual(['Konstantinopel']);
+  expect(nameLines('Sara')).toEqual(['Sara']);
+  expect(nameLines('Happy birthday Ali')).toEqual(['Happy', 'birthday Ali']);
+  expect(nameLines('Konstantinopel')).toEqual(['Konstantinopel']);
 });
 
-test('the name typed on the first page is on the cake and in the order', async () => {
+test('the home page says what the shop makes, and shows photos from the menu', async () => {
+  vi.stubGlobal('fetch', async () =>
+    json({
+      items: [menuItem(1, 'Plain cake', 'CAKE'), menuItem(2, 'Rose cake', 'CAKE', { imageVersion: 7 })],
+      hasMore: false,
+    }),
+  );
   open('/');
-  fireEvent.change(screen.getByLabelText('Whose cake is it?'), { target: { value: 'Haidar' } });
-  expect(screen.getByRole('img', { name: /Haidar/ })).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: 'Order this cake' }));
+  expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/^Cakes, croissants and petit.four in.Tyre$/);
+  const photo = await screen.findByRole('img', { name: 'Rose cake' });
+  expect(photo.getAttribute('src')).toBe('/api/v1/items/2/image?v=7');
+  fireEvent.click(screen.getByRole('link', { name: 'Croissants' }));
+  expect(location.search).toBe('?group=CROISSANT');
+});
 
-  expect(await screen.findByRole('heading', { level: 1, name: 'Order a cake' })).toBeTruthy();
-  expect(screen.getByLabelText<HTMLInputElement>('Name or message on the cake').value).toBe('Haidar');
-  expect(document.title).toMatch(/^Order a cake/);
+test('the home page still works when the menu does not load', async () => {
+  vi.stubGlobal('fetch', async () => json({ message: 'Down' }, 500));
+  open('/');
+  expect(await screen.findByRole('img', { name: /Drawing of a cake/ })).toBeTruthy();
+});
+
+test('the writing is on the cake and the order goes to WhatsApp', () => {
+  open('/order');
+  expect(screen.getByRole('link', { name: 'Order a cake' }).getAttribute('aria-current')).toBe('page');
   for (const [label, value] of [
+    ['Writing on the cake (optional)', 'Haidar'],
     ['For how many people?', '12'],
-    ['Day', '2030-01-05'],
-    ['Time', '17:00'],
-    ['Your name', 'Ali'],
+    ['For which day?', '2030-01-05'],
   ])
     fireEvent.change(screen.getByLabelText(label), { target: { value } });
+  expect(screen.getByRole('img', { name: /Haidar/ })).toBeTruthy();
   fireEvent.click(screen.getByLabelText('Pistachio'));
   const opened = vi.fn();
   vi.stubGlobal('open', opened);
   fireEvent.click(screen.getByRole('button', { name: 'Continue on WhatsApp' }));
   const text = new URL(opened.mock.calls[0][0]).searchParams.get('text');
-  expect(text).toMatch(/On the cake: Haidar\nColor: Pistachio\nPeople: 12\nNeeded: Saturday/);
-  expect(text).toMatch(/My name: Ali$/);
+  expect(text).toMatch(/On the cake: Haidar\nColor: Pistachio\nPeople: 12\nNeeded: Saturday, January 5\n/);
 });
 
 test('the menu is grouped, can be filtered, and speaks Arabic', async () => {
@@ -98,7 +112,8 @@ test('the menu is grouped, can be filtered, and speaks Arabic', async () => {
       hasMore: false,
     }),
   );
-  open('/menu');
+  open('/menu?group=PETIT_FOUR');
+  // Nothing in that group: everything is shown
   expect(await screen.findByText('$2.50')).toBeTruthy();
   expect(screen.getByText('Price on request')).toBeTruthy();
   expect(screen.getByRole('link', { name: /Order this cake: Custom cake/ }).getAttribute('href')).toBe(

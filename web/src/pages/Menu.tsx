@@ -1,46 +1,22 @@
-import { useEffect, useState } from 'react';
-import { api } from '../api';
-import { Cake, Croissant, PetitFour } from '../art';
-import { Category, categories, Item } from '../item';
+import { useState } from 'react';
+import { Category, categories, Item, picture } from '../item';
 import { useLanguage } from '../language';
 import { money } from '../money';
 import { Link } from '../router';
+import { useMenu } from '../useMenu';
 import { whatsappLink } from '../whatsapp';
 
-async function wholeMenu() {
-  const all: Item[] = [];
-  for (let page = 1, more = true; more; page++) {
-    const data = await api<{ items: Item[]; hasMore: boolean }>(`items?page=${page}&limit=100`);
-    all.push(...data.items);
-    more = data.hasMore;
-  }
-  return all;
-}
+const isGroup = (value: string | null): value is Category => categories.some((category) => category === value);
 
-export function Menu() {
+export function Menu({ query }: { query: URLSearchParams }) {
   const { language, t } = useLanguage();
-  const [items, setItems] = useState<Item[] | null>(null);
-  const [failed, setFailed] = useState('');
-  const [round, setRound] = useState(0);
-  const [chosen, setChosen] = useState<Category | 'ALL'>('ALL');
-
-  useEffect(() => {
-    let current = true;
-    wholeMenu()
-      .then((all) => current && setItems(all))
-      .catch((e: Error) => current && setFailed(e.message));
-    return () => {
-      current = false;
-    };
-  }, [round]);
-
-  function retry() {
-    setFailed('');
-    setRound(round + 1);
-  }
+  const { items, failed, retry } = useMenu();
+  const asked = query.get('group');
+  const [picked, setPicked] = useState<Category | 'ALL'>(isGroup(asked) ? asked : 'ALL');
 
   const used = categories.filter((category) => items?.some((item) => item.category === category));
-  // The chosen group can be gone after a reload
+  // A link can ask for a group that has nothing in it
+  const chosen = picked !== 'ALL' && used.includes(picked) ? picked : 'ALL';
   const groups = used.filter((category) => chosen === 'ALL' || category === chosen);
 
   return (
@@ -71,7 +47,7 @@ export function Menu() {
               <legend className="hidden">{t.menu.filter}</legend>
               {(['ALL', ...used] as const).map((group) => (
                 <label key={group}>
-                  <input type="radio" name="group" checked={chosen === group} onChange={() => setChosen(group)} />
+                  <input type="radio" name="group" checked={chosen === group} onChange={() => setPicked(group)} />
                   <span>{group === 'ALL' ? t.menu.all : t.menu.groups[group]}</span>
                 </label>
               ))}
@@ -101,28 +77,14 @@ function MenuItem({ item, language }: { item: Item; language: 'en' | 'ar' }) {
   const description = (language === 'ar' && item.descriptionAr) || item.description;
   return (
     <li>
-      <div className="picture">
-        {item.imageVersion ? (
-          <img
-            src={`/api/v1/items/${item.id}/image?v=${item.imageVersion}`}
-            alt={name}
-            width="600"
-            height="450"
-            loading="lazy"
-          />
-        ) : item.category === 'CROISSANT' ? (
-          <Croissant />
-        ) : item.category === 'PETIT_FOUR' ? (
-          <PetitFour />
-        ) : (
-          <Cake name="" label="" />
-        )}
+      {item.imageVersion && <img src={picture(item)} alt="" width="400" height="400" loading="lazy" />}
+      <div className="item-text">
+        <h3 dir="auto">{name}</h3>
+        {description && <p dir="auto">{description}</p>}
+        <p className="price" dir="auto">
+          {item.priceCents ? money(item.priceCents) : t.menu.askPrice}
+        </p>
       </div>
-      <h3 dir="auto">{name}</h3>
-      {description && <p dir="auto">{description}</p>}
-      <p className="price" dir="auto">
-        {item.priceCents ? money(item.priceCents) : t.menu.askPrice}
-      </p>
       {item.category === 'CAKE' ? (
         <Link to={`/order?cake=${encodeURIComponent(name)}`} className="button outline">
           {t.menu.orderCake}
