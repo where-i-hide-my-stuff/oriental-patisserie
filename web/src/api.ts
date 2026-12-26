@@ -27,5 +27,7 @@ export async function api<T = unknown>(path: string, method = 'GET', body?: obje
     if (res.status === 401 && path !== 'auth/login' && path !== 'auth/me') window.dispatchEvent(new Event(signedOut));
     throw new Error([data.errors ?? data.message ?? 'Server is not reachable'].flat().join(', '));
   }
+  // A web page instead of data: the website is online, but its server is not
+  if (res.headers.get('content-type')?.includes('text/html')) throw new Error('Server is not reachable');
   return data as T;
 }

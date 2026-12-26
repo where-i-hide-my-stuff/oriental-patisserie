@@ -20,7 +20,7 @@ While something is missing, the website shows a yellow "Draft" bar and marks the
 
 `npm run build:static` makes a version without server and database: no staff page and no contact form, and the menu
 comes from `api/starter-menu/menu.json`. In Cloudflare: Workers & Pages, Create, import this repository, build command
-`npm run build:static`, deploy command `npx wrangler deploy`. Every push to `main` updates it. It is hidden from
+`npm run build:static` (`npm run build` also works there), deploy command `npx wrangler deploy`. Every push to `main` updates it. It is hidden from
 Google (`noindex` in `web/vite.config.ts`).
 
 ## Where things are

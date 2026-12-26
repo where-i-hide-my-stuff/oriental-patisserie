@@ -16,7 +16,11 @@ const cloudflare: Plugin = {
   },
 };
 
-export default defineConfig(({ mode }) => ({
-  plugins: [react(), mode === 'static' && cloudflare],
+// Cloudflare sets one of these when it builds. There is no server there, so it always gets the static version
+const onCloudflare = Boolean(process.env.WORKERS_CI || process.env.CF_PAGES);
+
+export default defineConfig(({ mode, command }) => ({
+  mode: command === 'build' && onCloudflare ? 'static' : mode,
+  plugins: [react(), (mode === 'static' || onCloudflare) && cloudflare],
   server: { proxy: { '/api': 'http://localhost:3000' } },
 }));

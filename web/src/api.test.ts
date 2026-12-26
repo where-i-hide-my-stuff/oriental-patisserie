@@ -27,3 +27,9 @@ test('a lost connection gives a clear message', async () => {
   vi.stubGlobal('fetch', async () => Promise.reject(new TypeError('offline')));
   await expect(api('items')).rejects.toThrow('not reachable');
 });
+
+test('a web page instead of data is an error', async () => {
+  const headers = { 'Content-Type': 'text/html; charset=utf-8' };
+  vi.stubGlobal('fetch', async () => new Response('<!doctype html>', { headers }));
+  await expect(api('items')).rejects.toThrow('Server is not reachable');
+});

@@ -180,7 +180,7 @@ test('the static version shows the menu without a server, and no form or staff l
   vi.stubGlobal('fetch', fetched);
   open('/menu');
   expect(await screen.findByRole('heading', { name: 'Cortina' })).toBeTruthy();
-  expect(document.querySelectorAll('.menu img').length).toBe(6);
+  expect(document.querySelectorAll('.menu img').length).toBe(7);
   expect(screen.queryByRole('link', { name: 'Staff sign-in' })).toBeNull();
   fireEvent.click(screen.getByRole('link', { name: 'Contact' }));
   expect(screen.queryByLabelText('Your message')).toBeNull();

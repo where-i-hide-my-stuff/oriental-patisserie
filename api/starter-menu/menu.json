@@ -36,6 +36,14 @@
     "photo": "almond-roll.jpg"
   },
   {
+    "name": "Your own cake",
+    "nameAr": "كيك حسب طلبك",
+    "description": "Tell us the name, the color and the look you want.",
+    "descriptionAr": "أخبرنا بالاسم واللون والشكل الذي تريده.",
+    "category": "CAKE",
+    "dollars": 0
+  },
+  {
     "name": "Croissant",
     "nameAr": "كرواسون",
     "category": "CROISSANT",
@@ -48,6 +56,15 @@
     "category": "CROISSANT",
     "dollars": 2.5,
     "photo": "black-seed-croissant.jpg"
+  },
+  {
+    "name": "Croissant tray",
+    "nameAr": "صينية كرواسون",
+    "description": "12 croissants to share.",
+    "descriptionAr": "12 كرواسون للمشاركة.",
+    "category": "CROISSANT",
+    "dollars": 20,
+    "photo": "croissant-tray.jpg"
   },
   {
     "name": "Petit four",
