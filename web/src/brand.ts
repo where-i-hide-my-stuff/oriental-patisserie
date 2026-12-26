@@ -11,7 +11,8 @@ export const brand = {
   onlineOrders: false,
 
   // Digits only, with the country code: '9613123456'
-  whatsapp: null as string | null,
+  // TEMPORARY: a number for testing, not the shop's. Replace it before customers use the website
+  whatsapp: '96170769793' as string | null,
   // As people should read it: '+961 3 123 456'
   phone: null as string | null,
   address: null as Both | null,

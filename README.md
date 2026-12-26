@@ -8,6 +8,7 @@ read messages. Built on the Business Template, so accounts, security and deploym
 
 While something is missing, the website shows a yellow "Draft" bar and marks the missing details.
 
+- [ ] Replace the temporary WhatsApp number in `web/src/brand.ts` with the shop's own
 - [ ] Fill in `web/src/brand.ts`: WhatsApp number, phone, address, hours, delivery, days ahead. `null` means not confirmed
 - [ ] The shop confirms: currency, Arabic texts and Arabic name, the gold color and the cake colors
 - [ ] The original logo file (`web/src/Logo.tsx` is redrawn from a small picture) and a petit four photo
