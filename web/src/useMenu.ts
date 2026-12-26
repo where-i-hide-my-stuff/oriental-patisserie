@@ -14,13 +14,14 @@ async function wholeMenu() {
   return all;
 }
 
-// The menu as visitors see it. items is null until it has loaded
-export function useMenu() {
+// The menu as visitors see it. items is null until it has loaded. Nothing is loaded when it is not wanted
+export function useMenu(wanted = true) {
   const [items, setItems] = useState<Item[] | null>(null);
   const [failed, setFailed] = useState('');
   const [round, setRound] = useState(0);
 
   useEffect(() => {
+    if (!wanted) return;
     let current = true;
     wholeMenu()
       .then((all) => current && setItems(all))
@@ -28,7 +29,7 @@ export function useMenu() {
     return () => {
       current = false;
     };
-  }, [round]);
+  }, [round, wanted]);
 
   function retry() {
     setFailed('');

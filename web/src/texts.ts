@@ -60,6 +60,7 @@ const en = {
     intro: 'Fill in the form and we write the WhatsApp message for you.',
     optional: 'optional',
     cake: 'Cake from the menu',
+    change: 'Choose another cake',
     name: 'Writing on the cake',
     color: 'Main color',
     colors: {
@@ -182,6 +183,7 @@ const ar: typeof en = {
     intro: 'املأ النموذج ونحن نكتب لك رسالة الواتساب.',
     optional: 'اختياري',
     cake: 'كيك من المنيو',
+    change: 'اختر كيك آخر',
     name: 'الكتابة على الكيك',
     color: 'اللون الأساسي',
     colors: { raspberry: 'توتي', butter: 'أصفر زبدة', pistachio: 'فستقي', sky: 'أزرق سماوي', cocoa: 'كاكاو' },

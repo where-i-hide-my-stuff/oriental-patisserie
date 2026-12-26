@@ -102,6 +102,49 @@ test('the writing is on the cake and the order goes to WhatsApp', () => {
   expect(text).toMatch(/On the cake: Haidar\nColor: Pistachio\nPeople: 12\nNeeded: Saturday, January 5\n/);
 });
 
+test('a cake picked on the menu is shown on the order page, and only its own details are sent', async () => {
+  vi.stubGlobal('fetch', async () =>
+    json({
+      items: [
+        menuItem(1, 'Cortina', 'CAKE', { nameAr: 'كورتينا', priceCents: 3500, photo: '/cortina.jpg' }),
+        menuItem(2, 'Your own cake', 'CAKE', { priceCents: 0 }),
+      ],
+      hasMore: false,
+    }),
+  );
+  open('/menu');
+  fireEvent.click(await screen.findByRole('link', { name: /Order this cake: Cortina/ }));
+  expect(await screen.findByRole('heading', { name: 'Cortina' })).toBeTruthy();
+  expect(screen.getByText('$35.00')).toBeTruthy();
+  expect(document.querySelector('.order-cake img')?.getAttribute('src')).toBe('/cortina.jpg');
+  // The drawing and its color are for cakes made to order
+  expect(screen.queryByRole('img', { name: /Writing on the cake/ })).toBeNull();
+  expect(screen.queryByLabelText('Raspberry')).toBeNull();
+
+  const opened = vi.fn();
+  vi.stubGlobal('open', opened);
+  fireEvent.change(screen.getByLabelText('For how many people?'), { target: { value: '8' } });
+  fireEvent.change(screen.getByLabelText('For which day?'), { target: { value: '2030-01-05' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Send my order on WhatsApp' }));
+  const text = new URL(opened.mock.calls[0][0]).searchParams.get('text');
+  expect(text).toMatch(/Cake: Cortina\nPeople: 8\n/);
+  expect(text).not.toMatch(/Color/);
+
+  // The name follows the language
+  fireEvent.click(screen.getByRole('button', { name: 'العربية' }));
+  expect(screen.getByRole('heading', { name: 'كورتينا' })).toBeTruthy();
+});
+
+test('a cake made to order keeps the drawing and the colors', async () => {
+  vi.stubGlobal('fetch', async () =>
+    json({ items: [menuItem(2, 'Your own cake', 'CAKE', { priceCents: 0 })], hasMore: false }),
+  );
+  open('/order?cake=Your%20own%20cake');
+  expect(await screen.findByLabelText('Raspberry')).toBeTruthy();
+  expect(screen.getByRole('img', { name: /Writing on the cake/ })).toBeTruthy();
+  expect(screen.getByText('Your own cake')).toBeTruthy();
+});
+
 test('the menu is grouped, can be filtered, and speaks Arabic', async () => {
   vi.stubGlobal('fetch', async () =>
     json({
